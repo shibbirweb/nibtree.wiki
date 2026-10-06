@@ -1,1 +1,185 @@
-Welcome to the git-manager wiki!
+<!-- Generated from docs/wiki in shibbirweb/git-manager. Do not edit it in the wiki: the next publish overwrites it. -->
+
+Git Manager is a native Git client for macOS with a friendly three pane merge tool, VS Code style workspaces, tabs, blame and history.
+
+## Using Git Manager
+
+- **[Getting Started](Getting-Started)**: Install Git Manager, open your first folder and find your way around the window.
+- **[Workspaces](Workspaces)**: Open folders with many repositories, add more folders, and save a workspace to a file.
+- **[Files Panel](Files-Panel)**: Browse your files and see at a glance what git thinks of each one.
+- **[File Operations](File-Operations)**: Create, rename, copy, move and trash files and folders right in the Files panel.
+- **[File Icons](File-Icons)**: Show an icon for each file type: no icons, simple Minimal shapes, or full Material Icons.
+- **[Rounded Panels](Rounded-Panels)**: Turn the sidebars, editors and terminal into rounded panels with space between them, in any color theme.
+- **[Editor and Tabs](Editor-and-Tabs)**: Edit files in tabs, jump between changes and keep an eye on what you changed.
+- **[Pin Reorder and Wrap Tabs](Pin-Reorder-and-Wrap-Tabs)**: Drag tabs into the order you like, pin the ones you always need, and wrap a long row of tabs.
+- **[Single Tab Title](Single-Tab-Title)**: With one file open, see its name centered above the code instead of a lone tab.
+- **[Split Editor](Split-Editor)**: Show several files at once: split the editor right or down, again and again, like JetBrains.
+- **[New File and Unsaved Changes](New-File-and-Unsaved-Changes)**: Open a new tab with Cmd+N, save it later, and get your unsaved work back after a restart, like Sublime Text.
+- **[Unload Hidden Tabs](Unload-Hidden-Tabs)**: Free the memory of tabs you have not looked at for a while; they open again where you left them.
+- **[Editing Code](Editing-Code)**: Multiple cursors, the Code menu, Go to Line and the IDE features of the editor.
+- **[Code Appearance](Code-Appearance)**: Font weight, line spacing, syntax highlighting, visible whitespace, the cursor, word wrap, indentation detected from each file, and zoom.
+- **[Markdown Editor](Markdown-Editor)**: Edit Markdown with a toolbar, a live preview, diagrams, and a rich editor for the finished page.
+- **[Image and PDF Preview](Image-and-PDF-Preview)**: Open images and PDFs in a preview tab that frees its memory when closed, and compare two versions in a diff.
+- **[Search Everywhere](Search-Everywhere)**: Find files, classes, symbols and text in the whole workspace with double Shift.
+- **[Recent Files](Recent-Files)**: Jump back to the files you worked on last with Cmd+E, like in JetBrains IDEs.
+- **[Navigation Bar](Navigation-Bar)**: Move through your project's folders from the keyboard with Cmd+Up and search each folder, like in JetBrains IDEs.
+- **[Find and Replace](Find-and-Replace)**: The editor's find and replace bar, and Replace in Files across the workspace.
+- **[Changes and Commits](Changes-and-Commits)**: Stage what you want, write a message and commit, per repository.
+- **[Repository Actions](Repository-Actions)**: The buttons and the ... menu of each repository in Changes: branch, Sync, Commit and more.
+- **[Commit Options](Commit-Options)**: Commit and push in one go, and sign-off, author, GPG signing and skipping hooks.
+- **[Ignoring Files](Ignoring-Files)**: Add files, folders or extensions to .gitignore from a right-click.
+- **[Diffs](Diffs)**: Compare a file with its last commit side by side and stage single hunks.
+- **[Inline Diffs](Inline-Diffs)**: Show a diff in one column, with removed lines above the new ones.
+- **[Resolving Conflicts](Resolving-Conflicts)**: What to do when a merge, rebase or cherry-pick stops on conflicts.
+- **[Merge Tool](Merge-Tool)**: The three pane merge tool: take changes from either side and check the result.
+- **[Blame](Blame)**: See who changed a line, when and why, and jump to that commit.
+- **[History and Log](History-and-Log)**: Browse the commit graph, read commits and undo or copy them.
+- **[Branches and Tags](Branches-and-Tags)**: Create, switch, merge, rebase, rename and delete branches, and browse tags.
+- **[Branches Popup](Branches-Popup)**: The JetBrains-style branch list: checkout, compare, update, push and merge any branch.
+- **[Remotes](Remotes)**: Fetch, pull and push, and what the ahead and behind numbers mean.
+- **[Stashes](Stashes)**: Put work aside and bring it back later.
+- **[Shelf](Shelf)**: Put chosen changes aside as a named patch and bring them back, in full or file by file.
+- **[Git Menu](Git-Menu)**: Every git command in one JetBrains-style menu, including the current file's history.
+- **[Git Dialogs](Git-Dialogs)**: Push, Pull, Update Project, Merge, Rebase, Reset, Rollback, Remotes and Clone, with their options.
+- **[Interactive Rebase](Interactive-Rebase)**: Reorder, reword, squash, edit and drop commits before you share them.
+- **[Worktrees](Worktrees)**: Check out several branches of one repository in separate folders.
+- **[Submodules](Submodules)**: Repositories inside a repository: see their changes and init, update, add or remove them.
+- **[Git LFS](Git-LFS)**: Large files stored with Git LFS: badges, sizes in diffs, track patterns, pull and prune.
+- **[GitHub](GitHub)**: Sign in to GitHub to share a project, sync a fork and create gists.
+- **[Git Console](Git-Console)**: Every git command the app ran, with its output (off by default).
+- **[Terminal](Terminal)**: Run shells below the editor or in a tab, with several terminals and your own shell and font.
+- **[Terminal Features](Terminal-Features)**: Split terminals, find in the output, Cmd+click file paths, drop files, rename, and the optional parts.
+- **[Scripts](Scripts)**: Run npm, Composer, Make, Deno and just scripts with one click, with the right Node version.
+- **[Navigation](Navigation)**: Back and Forward across files, diffs and commits.
+- **[Menus](Menus)**: The menu bar: what is in each menu, and how its keys work.
+- **[Settings](Settings)**: Every setting, where it is saved, and the light and dark themes.
+- **[Settings Search](Settings-Search)**: Type in the Settings search field to find a setting and see its matches highlighted.
+- **[Color Themes](Color-Themes)**: Pick a light and a dark color theme from 37, including high contrast ones.
+- **[Settings Terminal and Automation](Settings-Terminal-and-Automation)**: Every option of the Terminal, GitHub and Automation sections of Settings.
+- **[Settings Files](Settings-Files)**: What is in ~/.gitmanager, editing settings.json by hand, and fixing a broken file.
+- **[Updates](Updates)**: How Git Manager tells you about new versions, and the beta channel.
+- **[Status Bar and Help](Status-Bar-and-Help)**: The status bar, picking the active repository, and how to report a bug or ask for a feature.
+- **[Memory Use](Memory-Use)**: The memory readout, its breakdown and GPU rows, and the debug memory log.
+- **[Clear Cache](Clear-Cache)**: Give back all the memory the window holds with one click; the folder and tabs come back.
+- **[MCP and CLI](MCP-and-CLI)**: Let AI tools such as Claude Code, and scripts in a terminal, use Git Manager safely.
+- **[Git Mergetool](Git-Mergetool)**: Use Git Manager as the merge tool for git on the command line.
+- **[Keyboard Shortcuts](Keyboard-Shortcuts)**: Every keyboard shortcut on one page.
+- **[Keyboard Shortcuts Editor](Keyboard-Shortcuts-Editor)**: The keys of the editor, the find bar, Markdown, the merge tool, lists and dialogs.
+- **[Troubleshooting](Troubleshooting)**: Common problems and how to fix them.
+- **[Troubleshooting Git](Troubleshooting-Git)**: Git not found, failing hooks, signing in and common git errors.
+
+## Working on Git Manager
+
+- **[Developer Guide](Developer-Guide)**: Start here: set up the project, run it, and find your way around these pages.
+- **[Architecture](Architecture)**: How the Rust backend, the Svelte frontend and git fit together.
+- **[Project Layout](Project-Layout)**: What lives in which folder and file.
+- **[Backend](Backend)**: Tauri commands, the git read and write split, errors, the CLI runner and the file watcher.
+- **[How Folder Watching Works](How-Folder-Watching-Works)**: The file watcher: how each file event becomes a repository or folder refresh.
+- **[Folder Watching Bugs We Fixed](Folder-Watching-Bugs-We-Fixed)**: The watcher bugs we found, why they happened and how we fixed them.
+- **[How Workspace Files Work](How-Workspace-Files-Work)**: Workspace files, VS Code compatibility and which folders reopen at start.
+- **[How the Preview Scheme Works](How-the-Preview-Scheme-Works)**: The gmpreview URL scheme: how previews stream images and PDFs to the web view, safely and in pieces.
+- **[Backend Services](Backend-Services)**: The terminal, search, scripts, Git Console, GitHub, MCP and other Rust services, and how they stay idle until used.
+- **[How Terminal Features Work](How-Terminal-Features-Work)**: Split groups, find, file links, drops and the terminal addons, each lazy and switchable.
+- **[Terminal Bugs We Fixed](Terminal-Bugs-We-Fixed)**: The terminal bugs we found, why they happened and how we fixed them.
+- **[Frontend](Frontend)**: The shell, stores, Svelte 5 runes, the API bridge, keys, menus and colors.
+- **[How the Rich Markdown Editor Works](How-the-Rich-Markdown-Editor-Works)**: How Preview Only edits the page and writes changes back block by block without reformatting the file.
+- **[Git Menu Links](Git-Menu-Links)**: How Open Repository in Browser and the GitHub link items turn remote URLs into web pages.
+- **[Menu Keys and Routing](Menu-Keys-and-Routing)**: How one key press runs either a page handler or a menu item, never both.
+- **[Frontend Modules](Frontend-Modules)**: The feature folders in src/lib, their stores, and what loads only on first use.
+- **[Blame Bugs We Fixed](Blame-Bugs-We-Fixed)**: The blame bugs we found, why they happened and how we fixed them.
+- **[Update Bugs We Fixed](Update-Bugs-We-Fixed)**: The update check and link bugs we found, why they happened and how we fixed them.
+- **[Status Bar Bugs We Fixed](Status-Bar-Bugs-We-Fixed)**: The status bar and Help link bugs we found, why they happened and how we fixed them.
+- **[MCP and CLI Bugs We Fixed](MCP-and-CLI-Bugs-We-Fixed)**: The MCP server and command line tool bugs we found, why they happened and how we fixed them.
+- **[Repository Actions Bugs We Fixed](Repository-Actions-Bugs-We-Fixed)**: The repository row and Changes title bar bugs we found, why they happened and how we fixed them.
+- **[How the Changes Tab Works](How-the-Changes-Tab-Works)**: The Changes tab opened from the status bar: every uncommitted file compared with the last commit.
+- **[CodeMirror Patterns](CodeMirror-Patterns)**: State fields, compartments, widgets, keymaps and update rules for every text pane.
+- **[How the Cursor Works](How-the-Cursor-Works)**: The editor cursor settings: shapes, blinking, smooth movement and extra caret height.
+- **[How Editor Features Work](How-Editor-Features-Work)**: Auto-close, completion, folding, indent guides, the margin line and the languages, each switchable and lazy.
+- **[How the Path Bar Works](How-the-Path-Bar-Works)**: The slim bar above the code: breadcrumbs, badges and icon actions, and how it collapses when narrow.
+- **[Commands and Events](Commands-and-Events)**: Index of the backend commands, plus every event and channel.
+- **[Settings Reference](Settings-Reference)**: Every settings.json and state.json key with its default, range and where it is used.
+- **[Commands Workspace and Changes](Commands-Workspace-and-Changes)**: Commands for folders, status, staging, commits, diffs, conflicts, stashes, the shelf and ignore files.
+- **[Commands Branches and Remotes](Commands-Branches-and-Remotes)**: Commands for branches, merge and rebase dialogs, interactive rebase, fetch, pull, push, remotes, clone, patches and tags.
+- **[Commands History and Extras](Commands-History-and-Extras)**: Commands for the log, blame, file history, reset, worktrees, submodules, Git LFS and GitHub.
+- **[Commands App and Tools](Commands-App-and-Tools)**: Commands for files, config, the memory log, search, scripts, the terminal, the Git Console and the MCP server.
+- **[Testing](Testing)**: How the Rust and Vitest suites work, test repositories and what to test.
+- **[Test Suites](Test-Suites)**: Every Vitest and Rust test file, folder by folder, and what it covers.
+- **[Debugging](Debugging)**: Web view devtools, Rust logs, reading IPC errors and common dead ends.
+- **[Debugging with MCP](Debugging-with-MCP)**: Inspect, measure and drive the running app with the MCP tools and git-manager cli.
+- **[Measuring Setting Memory](Measuring-Setting-Memory)**: How the memory cost of each setting was measured, the results, and the marks in Settings.
+- **[How Markdown Diagrams Work](How-Markdown-Diagrams-Work)**: Mermaid diagrams in a hidden frame that leaves memory with the last document.
+- **[Releases and CI](Releases-and-CI)**: CI, the beta and stable release workflows, and the wiki deploy.
+- **[Versioning and Changelog](Versioning-and-Changelog)**: Where the version lives, the changelog rules and scripts/version.ts.
+- **[Platforms and Signing](Platforms-and-Signing)**: Code signing and notarization, and the plan for Windows and Linux.
+- **[Windows Support](Windows-Support)**: What the code does differently on Windows: console windows, the home folder, PATH and paths.
+- **[Windows Bugs We Fixed](Windows-Bugs-We-Fixed)**: Bugs the Windows CI job found, why they happened and the fixes.
+- **[Windows MCP and CLI](Windows-MCP-and-CLI)**: The command line tool as a console program, the screenshot and quoting on Windows.
+- **[Docs and Screenshots](Docs-and-Screenshots)**: How this wiki is built, how screenshots are taken, and keeping docs in sync.
+- **[Contributing](Contributing)**: Code style, commits, pull requests and the docs checklist.
+
+### How each feature works
+
+One chapter per feature: why it exists, how it works, the decisions behind it and the bugs we fixed.
+
+- **[Workspaces and folders](How-Workspaces-Work)**
+- **[Files panel](How-the-Files-Panel-Works)**
+- **[File operations](How-File-Operations-Work)**
+- **[File icons](How-File-Icons-Work)**
+- **[Editor and tabs](How-the-Editor-Works)**
+- **[Pin, reorder and wrap tabs](How-Tabs-Are-Arranged)**
+- **[Single tab title](How-the-Single-Tab-Title-Works)**
+- **[Split editor](How-the-Split-Editor-Works)**
+- **[New File and unsaved changes](How-New-Files-and-Unsaved-Changes-Work)**
+- **[Unload hidden tabs](How-Unloading-Hidden-Tabs-Works)**
+- **[Editing code](How-Editing-Code-Works)**
+- **[Code appearance](How-Code-Appearance-Works)**
+- **[Markdown editor](How-the-Markdown-Editor-Works)**
+- **[Image and PDF preview](How-the-Image-and-PDF-Preview-Works)**
+- **[Search Everywhere](How-Search-Everywhere-Works)**
+- **[Recent Files](How-Recent-Files-Work)**
+- **[Navigation Bar](How-the-Navigation-Bar-Works)**
+- **[Find and replace](How-Find-and-Replace-Works)**
+- **[Changes and commits](How-Changes-and-Commits-Work)**
+- **[Repository actions](How-Repository-Actions-Work)**
+- **[Commit options](How-Commit-Options-Work)**
+- **[Ignoring files](How-Ignoring-Files-Works)**
+- **[Diffs](How-Diffs-Work)**
+- **[Inline diffs](How-the-Inline-Diff-Works)**
+- **[Resolving conflicts](How-Conflict-Resolution-Works)**
+- **[Merge tool](How-the-Merge-Tool-Works)**
+- **[Blame](How-Blame-Works)**
+- **[History and log](How-the-Log-Works)**
+- **[Commit tabs](How-Commit-Tabs-Work)**
+- **[Branches and tags](How-Branches-and-Tags-Work)**
+- **[Branches popup](How-the-Branches-Popup-Works)**
+- **[Remotes](How-Remotes-Work)**
+- **[Stashes](How-Stashes-Work)**
+- **[Shelf](How-the-Shelf-Works)**
+- **[Git menu](How-the-Git-Menu-Works)**
+- **[Git dialogs](How-the-Git-Dialogs-Work)**
+- **[Interactive rebase](How-Interactive-Rebase-Works)**
+- **[Worktrees](How-Worktrees-Work)**
+- **[Submodules](How-Submodules-Work)**
+- **[Git LFS](How-Git-LFS-Works)**
+- **[GitHub account](How-GitHub-Works)**
+- **[Git Console](How-the-Git-Console-Works)**
+- **[Back and Forward](How-Navigation-Works)**
+- **[Integrated terminal](How-the-Terminal-Works)**
+- **[Scripts tool window](How-Scripts-Work)**
+- **[Menu bar](How-the-Menus-Work)**
+- **[Settings](How-Settings-Work)**
+- **[Search in Settings](How-Settings-Search-Works)**
+- **[Color themes](How-Color-Themes-Work)**
+- **[Rounded panels](How-Rounded-Panels-Work)**
+- **[Updates and release channels](How-Updates-Work)**
+- **[Status bar and help links](How-the-Status-Bar-Works)**
+- **[Memory readout and memory log](How-Memory-Is-Measured)**
+- **[Clear Cache](How-Clear-Cache-Works)**
+- **[MCP server and command line tool](How-MCP-and-CLI-Work)**
+- **[git mergetool mode](How-Mergetool-Mode-Works)**
+
+## Elsewhere
+
+- [Download the latest release](https://github.com/shibbirweb/git-manager/releases/latest)
+- [Source code](https://github.com/shibbirweb/git-manager)
+- [Report a bug or request a feature](https://github.com/shibbirweb/git-manager/issues/new/choose)

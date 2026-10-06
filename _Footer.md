@@ -1,0 +1,1 @@
+These pages are generated from [`docs/wiki`](https://github.com/shibbirweb/git-manager/blob/master/docs/wiki). To correct something, open a pull request against the source file; edits made here are overwritten.

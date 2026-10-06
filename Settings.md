@@ -1,0 +1,142 @@
+<!-- Generated from docs/wiki in shibbirweb/git-manager. Do not edit it in the wiki: the next publish overwrites it. -->
+
+Settings change how Git Manager looks and behaves, apply at once and are saved. A mark such as **+70 MB** means a setting uses more memory when on ([Memory Use](Memory-Use#settings-that-use-more-memory)).
+
+## Open Settings
+
+- Click the gear at the top right of the header (**Settings (Cmd+,)**).
+- Or press Cmd+,, or choose **Git Manager > Settings...** in the menu bar (**File > Settings...** on Windows and Linux).
+- Or click **Settings** on the welcome screen.
+
+Settings opens on **Appearance**. The **Spaces** item in the status bar opens **Editor**, **Default Shell...** in the terminal panel opens **Terminal**, and **Git Manager > About Git Manager** opens **About**.
+
+The sections are on the left, with a [search field](Settings-Search) above them. Press Esc or click the x to close. Drag the title to move the dialog; double-click it to center it.
+
+**Reset to Defaults** at the bottom left puts every setting in `settings.json` back to its default, after asking (**Reset Settings**). Panel choices and sizes live in `state.json` and are kept.
+
+## Appearance
+
+![Appearance settings](images/settings-appearance.png)
+
+*The Appearance section.*
+
+| Setting | What it does | Default |
+| --- | --- | --- |
+| Theme | **System** follows the system, or pick **Light** or **Dark**. Colors are picked in **Editor**. | System |
+| Rounded panels | Rounded panels with space between them, in any color theme. See [Rounded Panels](Rounded-Panels). | Off |
+| File toolbar | **Top**, **Bottom** or **Hidden**, plus switches. See [Navigation Bar](Navigation-Bar#the-file-toolbar-top-bottom-or-hidden). | Top |
+| Interface font size | Size of menus, lists and buttons, 11 to 16 px in half steps. | 13 px |
+| File icons | **No icons**, **Minimal** or **Material Icons** in the file lists. See [File Icons](File-Icons). | No icons |
+
+The theme is also in **View > Appearance**. The sun button in the header (**Toggle light/dark theme**) switches between Light and Dark; pick **System** to follow the system again.
+
+![Dark theme](images/dark-theme.png)
+
+*Git Manager in the dark theme.*
+
+## Editor
+
+![Editor settings](images/settings-editor.png)
+
+*The top of the Editor section: the color theme pickers.*
+
+**Color theme** has two lists, **Light theme** and **Dark theme**: the one in use depends on the Appearance. See [Color Themes](Color-Themes).
+
+![Editor fonts and spacing](images/settings-editor-fonts.png)
+
+*Font family with a live preview, font size, font weight and line spacing.*
+
+| Setting | What it does | Default |
+| --- | --- | --- |
+| Editor font family | A comma-separated list. The first installed font is used; `monospace` is always added last. | 'JetBrains Mono', Menlo, Monaco, 'Cascadia Mono', Consolas, 'Courier New', monospace |
+| Editor font size | Code in the editor, diffs and the merge tool, 10 to 20 px in half steps. See [Zoom](Code-Appearance#zoom). | 13 px |
+| Editor font weight | Thin to Black. See [Font weight](Code-Appearance#font-weight). | Regular |
+| Line spacing | Space between lines, 1.0 to 2.5 times the font size. Double-click the slider to reset it. | 1.25 |
+| Change font size with Ctrl + mouse wheel | Hold Control (or Command) and scroll over code, or pinch. | Off |
+| Font ligatures | Draws `=>`, `!=` and `===` as single symbols with fonts such as Fira Code. | Off |
+| Syntax highlighting | Colors code by language. See [Syntax highlighting](Code-Appearance#syntax-highlighting). | On |
+| Tab size | Spaces per indent level (2, 4 or 8) when not detected, and the width of a tab. | 4 |
+| Detect indentation | Indent like the file does. Also View > Detect Indentation. See [Indentation](Code-Appearance#indentation). | On |
+| Render whitespace | Draws spaces as dots and tabs as arrows: **None**, **Boundary**, **Selection**, **Trailing** or **All**. See [Render whitespace](Code-Appearance#render-whitespace). | Selection |
+| Word wrap | Wraps long lines in the file editor, also with View > Word Wrap (Option+Z). Diffs and the merge tool never wrap. | Off |
+| Cursor style, width, blinking, smooth caret, caret extra top and bottom | The shape, thickness, blinking and size of the cursor. See [The cursor](Code-Appearance#the-cursor). | Line, 2 px, Blink, Off, 0, 0 |
+| Editing features | Auto-close brackets, completion, fold arrows, indent guides, word highlight, scroll past the end, column selection, a margin line. See [IDE features](Editing-Code#ide-features). | On; margin line off |
+| Markdown preview | How Markdown files open: **Editor only**, **Editor and preview** or **Preview only**. See [Markdown Editor](Markdown-Editor). | Editor and preview |
+| Current line blame | Author, age and commit at the end of the cursor line. Cmd+click it to open the commit in the Log; Cmd+Option-click copies the hash. See [Blame](Blame). | On |
+| Blame gutter | A blame column beside the line numbers. Also the **Blame** button in the editor path bar and the diff toolbar. | Off |
+| Recent Files | Cmd+E lists recent files. See [Recent Files](Recent-Files). | On |
+
+![More editor settings](images/settings-editor-more.png)
+
+*The lower part of the Editor section: render whitespace, word wrap, Markdown preview and blame.*
+
+Type a font list and press Enter, or click a font name below it. **Reset** goes back to the default font.
+
+## Git
+
+![Git settings](images/settings-merge.png)
+
+*Defaults for diffs, the merge tool, the Log, commits and the Git Console.*
+
+| Setting | What it does | Default |
+| --- | --- | --- |
+| Diff layout | Every diff **Side by side** or **Inline** ([Inline Diffs](Inline-Diffs)); the diff toolbar's buttons set it too. | Side by side |
+| Ignore whitespace in the merge tool | Starts merges with whitespace-only differences hidden. The **Ignore whitespace** button in the [Merge Tool](Merge-Tool) sets it too. | Off |
+| Show all branches in the log | Includes every local and remote branch in the [Log](History-and-Log). | On |
+| Sign off commits | Adds a `Signed-off-by` line to every commit (`--signoff`). Also in [Commit Options](Commit-Options). | Off |
+| GPG sign commits | **Default** follows git's `commit.gpgSign`, **Sign** adds `-S`, **Do not sign** adds `--no-gpg-sign`. | Default |
+| Git Console | Lists the git commands the app runs in a **Git Console** tab next to Terminal; off, nothing is recorded ([Git Console](Git-Console)). | Off |
+
+**Git > Update Project...** remembers merge or rebase (`updateMethod` in `settings.json`, default merge) without a switch here; see [Git Dialogs](Git-Dialogs#update-project).
+
+## Layout
+
+![Layout settings](images/settings-layout.png)
+
+*Which sidebars are shown.*
+
+| Setting | What it does | Default |
+| --- | --- | --- |
+| Files panel | Shows the file tree on the right (also Cmd+B). | On |
+| Confirm drag and drop | Asks before a drag in the Files panel moves files (see [File Operations](File-Operations)). | On |
+| Left sidebar | **Changes**, **Branches** or **Hidden** (also Option+Cmd+B and the activity bar). | Changes |
+
+The two header buttons left of the sun and the gear show or hide the **activity bars**, the icon strips at the window edges (also **View > Left Activity Bar** and **Right Activity Bar**). Drag a panel's edge to resize it; double-click the edge to reset it. All of this is saved in `state.json`, except **Confirm drag and drop**, which is in `settings.json`.
+
+## Terminal, GitHub and Automation
+
+![Automation settings](images/settings-automation.png)
+
+*Automation: the MCP server, the command line tool and the memory log, all off by default.*
+
+- **Terminal**: the default shell, the terminal font, cursor, scrollback and copy on selection.
+- **GitHub**: sign in to GitHub for Share Project, Sync Fork and Create Gist.
+- **Automation**: the MCP server for AI tools, the `git-manager cli` command line tool and the debug memory log.
+
+Every option is described in [Terminal, GitHub and Automation Settings](Settings-Terminal-and-Automation).
+
+## Updates and About
+
+**Updates** controls the update check and the release channel ([Updates](Updates)). **About** has the version and links to star the project, report a bug or request a feature ([Status Bar and Help](Status-Bar-and-Help)).
+
+## Settings Files
+
+![Settings Files section](images/settings-files.png)
+
+*The settings folder and the list of settings changed from their defaults.*
+
+Where your settings are saved and which ones you changed. A banner shows when a settings file cannot be read:
+
+![The state.json banner](images/settings-state-error.png)
+
+*The state.json banner: Try Again rereads the file, Reset replaces it with a fresh one.*
+
+[Settings Files](Settings-Files) explains both files, every key and the banners.
+
+## Related
+
+- [Color Themes](Color-Themes)
+- [Settings Files](Settings-Files)
+- [Terminal, GitHub and Automation Settings](Settings-Terminal-and-Automation)
+- [Editor and Tabs](Editor-and-Tabs)
+- [How settings work (developer)](How-Settings-Work)
