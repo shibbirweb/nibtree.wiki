@@ -1,6 +1,6 @@
-<!-- Generated from docs/wiki in shibbirweb/git-manager. Do not edit it in the wiki: the next publish overwrites it. -->
+<!-- Generated from docs/wiki in shibbirweb/nibtree. Do not edit it in the wiki: the next publish overwrites it. -->
 
-The Scripts tool window lists the runnable scripts of the workspace folders and runs one as its own process in the bottom panel's Run tab, with the Node version the project asks for. It copies JetBrains' npm and Composer windows and its Run window. The user side is in [Scripts](Scripts).
+The Scripts tool window lists the runnable scripts of the workspace folders and runs one as its own process in the bottom panel's Run tab, with the Node version the project asks for. It has npm and Composer windows and a Run window. The user side is in [Scripts](Scripts).
 
 ## Why we need it
 
@@ -73,7 +73,8 @@ A run is a `TerminalEntry` with `location: "run"` and a `RunSpec` (`runs.ts`), s
 | `src-tauri/src/node_versions.rs` | Installed Node versions per manager |
 | `src-tauri/src/run_process.rs` | Login environment, `PATH`, program lookup, `start_run` |
 | `src-tauri/src/commands/scripts.rs` | `list_project_scripts`, `list_node_versions`, `run_script` |
-| `src/lib/scripts/ScriptsPanel.svelte` | The panel, lazy loaded from `Workspace.svelte` |
+| `src/lib/scripts/ScriptsPanel.svelte` | The panel (a library `List` of `Row`s), lazy loaded from `Workspace.svelte` |
+| `src/lib/scripts/scriptsMenu.ts` | The right-click menus and the Node Version menu |
 | `src/lib/views/PanelHead.svelte` | The title row: Collapse All, Refresh and the X that hides the sidebar |
 | `src/lib/scripts/scriptsModel.ts` | Commands, rows, labels |
 | `src/lib/scripts/scriptRun.ts`, `scriptActions.ts` | The `RunSpec` and starting a run |
@@ -84,13 +85,13 @@ The MCP tools `list_scripts`, `run_script` and `stop_run` go through the same `s
 
 ## Design decisions
 
-**No shell.** The first version typed `PATH=<bin>:"$PATH" pnpm run dev` into a new terminal. That depended on the shell's syntax (fish, PowerShell and cmd differ), and it gave no clean exit code, Rerun or Stop. Starting the program directly, like JetBrains, fixes all of these.
+**No shell.** The first version typed `PATH=<bin>:"$PATH" pnpm run dev` into a new terminal. That depended on the shell's syntax (fish, PowerShell and cmd differ), and it gave no clean exit code, Rerun or Stop. Starting the program directly, fixes all of these.
 
-**The login shell's environment, read once**, like JetBrains. Reading it per run would add about a second to every start.
+**The login shell's environment, read once**. Reading it per run would add about a second to every start.
 
 **Node first on `PATH`, not `nvm use`.** Putting the version's `bin` folder first works for every manager and needs no shell.
 
-**Run With is not saved** (`runnerOverrides.svelte.ts`). It is a quick override, like an unsaved JetBrains run configuration. The Node choice is saved, because a project's Node needs rarely change.
+**Run With is not saved** (`runnerOverrides.svelte.ts`). It is a quick override, like an unsaved run configuration. The Node choice is saved, because a project's Node needs rarely change.
 
 **Running again asks.** Stopping a dev server by accident is costly, so the panel asks before restarting a running script. The Rerun button is an explicit restart, so it does not ask.
 

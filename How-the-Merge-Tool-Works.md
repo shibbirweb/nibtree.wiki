@@ -1,10 +1,10 @@
-<!-- Generated from docs/wiki in shibbirweb/git-manager. Do not edit it in the wiki: the next publish overwrites it. -->
+<!-- Generated from docs/wiki in shibbirweb/nibtree. Do not edit it in the wiki: the next publish overwrites it. -->
 
-The merge tool is the JetBrains-style three pane view (Yours, Result, Theirs) with connectors and apply and ignore buttons per change. The user side is in [Merge Tool](Merge-Tool).
+The merge tool is a three pane view (Yours, Result, Theirs) with connectors between the panes and apply and ignore buttons beside each change's line numbers. The user side is in [Merge Tool](Merge-Tool).
 
 ## Why we need it
 
-Conflict markers are hard to read. The JetBrains merge dialog shows both sides next to the result and takes changes with one click; building that, light on memory, was the original goal of Git Manager. Rust computes the chunks once, and pure, tested TypeScript tracks what you did with them.
+Conflict markers are hard to read. A merge dialog shows both sides next to the result and takes changes with one click; building that, light on memory, was the original goal of Nibtree. Rust computes the chunks once, and pure, tested TypeScript tracks what you did with them.
 
 ## How it works
 
@@ -55,11 +55,11 @@ Lines split on `\n` as in CodeMirror, so a Rust `LineRange` matches the editor l
 
 ### Resolving in the UI
 
-`MergeView.svelte`, an overlay in the main window, loads the document for `MergeEditor.svelte`, which builds three editors (sides read-only). The Result starts from the **base** text and holds the chunk state in `chunkField`, a StateField in `extensions.ts`.
+`MergeView.svelte`, a `WindowLayer` over the main window, loads the document for `MergeEditor.svelte`. `MergeSession` (`mergeSession.svelte.ts`) builds three editors (sides read-only) into the panes of the UI library's `MergeFrame`. The Result starts from the **base** text and holds the chunk state in `chunkField`, a StateField in `extensions.ts`.
 
 `initialChunks` marks the unchanged side done. Each button calls a pure function in `model.ts` and dispatches the result as one transaction:
 
-- `applySide` replaces the chunk's result lines with one side. On a conflict, a second apply **appends** the other side, as in JetBrains.
+- `applySide` replaces the chunk's result lines with one side. On a conflict, a second apply **appends** the other side.
 - `ignoreSide` marks a side handled without touching the text.
 - `applyNonConflicting` applies every unresolved, unedited non-conflict chunk, optionally from one side.
 - `acceptWholeSide` replaces the whole result (Accept Left and Accept Right).
@@ -79,7 +79,7 @@ stateDiagram-v2
 
 `dispatchAction` sends the text edit with `setChunks` and `isolateHistory.of("full")`, so each click is one undo step, and `chunkHistory` (`invertedEffects`) makes undo restore text and chunk state together.
 
-`draw` builds SVG ribbons for the visible chunks, with the buttons as HTML overlays. The panes use `baseExtensions`, so each has the find bar and the whitespace setting; opening a find bar moves the text, so `onSideGeometry` redraws on geometry changes. Scrolling one pane scrolls the others through `mapLine`, a piecewise linear mapping between chunk edges. `changedSpans` in `inline.ts` adds word highlights. F7 and Shift+F7 use `findUnresolved`.
+`draw` builds SVG ribbons for the visible chunks. The library's `editor/mergeGutters.ts` draws the rest of each band: `chunkGutterClasses` colors a chunk's gutter rows, and `paneGutters` puts a side's numbers next to the result with a button column beside them (`sideGutters` wires Apply and Ignore). Yours keeps its ruler at its outer edge, the result draws its ruler over its lines' ends, and only Theirs keeps a vertical scrollbar, so a band runs unbroken from pane to pane. The panes use `baseExtensions`, so each has the find bar and the whitespace setting; opening a find bar moves the text, so `onSideGeometry` redraws on geometry changes. Scrolling one pane scrolls the others through `mapLine`, a piecewise linear mapping between chunk edges. `changedSpans` in `inline.ts` adds word highlights. F7 and Shift+F7 use `findUnresolved`.
 
 Cmd+Enter saves from any pane (a high-priority keymap from `applyKeymap`). Escape, Cancel and the title-bar close button all run `cancel`, which asks first when there is undo history. Ignore whitespace recomputes the chunks, after a confirm. `save` warns about unresolved changes and leftover markers, then `saveResolution` writes and stages the file. The same editor runs as `git mergetool`, see [How mergetool mode works](How-Mergetool-Mode-Works).
 
@@ -94,7 +94,10 @@ Cmd+Enter saves from any pane (a high-priority keymap from `applyKeymap`). Escap
 | `src/lib/merge/model.ts` | Pure chunk actions, line edits, scroll mapping |
 | `src/lib/merge/extensions.ts` | `chunkField`, undo support, line decorations, the Cmd+Enter keymap |
 | `src/lib/merge/inline.ts` | Word-level highlights |
-| `src/lib/merge/MergeEditor.svelte` | Three panes, connectors, toolbar, save and cancel |
+| `src/lib/merge/MergeEditor.svelte` | Toolbar, `MergeFrame`, footer, save and cancel |
+| `src/lib/merge/mergeSession.svelte.ts` | The three editors, chunk actions, undo, navigation |
+| `src/lib/merge/mergeRibbons.ts`, `mergeScroll.ts` | Connector ribbons, synced scrolling |
+| `ui/web/src/lib/editor/mergeGutters.ts` | Gutter colors, numbers on either side, the chunk buttons |
 | `src/lib/merge/MergeView.svelte` | The overlay, reload and file-level fallbacks |
 
 ## Design decisions
@@ -103,39 +106,13 @@ Cmd+Enter saves from any pane (a high-priority keymap from `applyKeymap`). Escap
 
 **Chunk state inside the editor.** In a StateField, undo never leaves text and buttons out of step.
 
+**Buttons beside the numbers, not over them.** They get their own gutter column, so every line number stays readable, and the gaps between panes only carry the ribbons. The 3-pane diff and the library's MergeView draw the same way.
+
 **One overlay, not a second window.** Every window starts another web view process, which costs memory.
 
 ## Bugs we fixed
 
-**The engine check compared too few merges.**
-- **The issue:** the test failed with "too few clean cases compared: 8".
-- **Why it happened:** random edits hit one line in 12, so nearly every merge conflicted.
-- **The fix and why we chose it:** one line in 40, 300 runs, over 50 clean comparisons required and under 5% disagreement, so the check means something.
-
-**Undo could restore the wrong chunk state.**
-- **The issue:** undoing grouped steps could bring back buttons from the wrong moment.
-- **Why it happened:** grouped undo events carry several `setChunks` effects, oldest last.
-- **The fix and why we chose it:** `chunkField` takes the last `setChunks` effect of a transaction.
-
-**Apply non-conflicting could send overlapping edits.**
-- **The issue:** after heavy manual edits, one click could produce overlapping edits, which CodeMirror rejects.
-- **Why it happened:** a chunk grown by typing could touch the previous one.
-- **The fix and why we chose it:** `applyNonConflicting` leaves such a chunk for you instead of guessing.
-
-**Word highlights on unrelated lines.**
-- **The issue:** mostly rewritten lines got scattered word highlights instead of one block.
-- **Why it happened:** the "unrelated text" guard counted matching whitespace, and skipped base tokens were counted twice.
-- **The fix and why we chose it:** `changedSpans` counts only matched words and returns null under 30% match.
-
-**Cmd+Enter added a line instead of applying.**
-- **The issue:** in the Result pane, Cmd+Enter inserted a blank line, so you had to click a side pane or Apply.
-- **Why it happened:** CodeMirror's default keymap binds Cmd+Enter to "insert blank line". The Result is editable, so the editor used the key first, and the window handler, which skips handled keys, never saw it.
-- **The fix and why we chose it:** `applyKeymap` adds a high-priority Cmd+Enter binding to all three panes and their search bars. Winning inside CodeMirror is simpler and safer than bending the window handler's "already handled" rule.
-
-**The close button dropped your work.**
-- **The issue:** the X in the title bar closed the tool at once and threw away an edited result, while Cancel and Esc asked first.
-- **Why it happened:** the X called `repoStore.closeMerge()` directly; the "Discard Changes" question lived only in the editor's cancel.
-- **The fix and why we chose it:** `MergeEditor` exports `cancel()` and the X calls it, so the X, Cancel and Esc share one path and one question. With no editor shown (loading, errors, binary files) the X closes at once, as there is nothing to lose.
+See [Merge Tool Bugs We Fixed](Merge-Tool-Bugs-We-Fixed).
 
 ## Tests
 
@@ -144,6 +121,7 @@ Cmd+Enter saves from any pane (a high-priority keymap from `applyKeymap`). Escap
 - `src/lib/merge/model.test.ts`: `replaceLines` with random edits, chunk actions, `mapChunks` and scroll mapping.
 - `src/lib/merge/inline.test.ts`: word spans.
 - `src/lib/merge/extensions.test.ts`: `applyKeymap` beats the default Cmd+Enter, also in the search bar.
+- `ui/web/src/lib/editor/mergeGutters.test.ts`: gutter row colors, edges, gaps and tones.
 
 Change the engine only with a new engine test; keep UI rules in `model.ts` with a Vitest case. Connectors and scrolling need a visual check. See [Testing](Testing).
 
@@ -152,3 +130,8 @@ Change the engine only with a new engine test; keep UI rules in `model.ts` with 
 - Update this page when chunk grouping, chunk actions, undo, keys, saving or cancelling change.
 - Update [Merge Tool](Merge-Tool) for visible changes.
 - Retake `merge-tool.png` and `merge-tool-resolved.png`. See [Docs and Screenshots](Docs-and-Screenshots).
+
+**The window buttons covered the merge title.**
+- **The issue:** on macOS the close, minimize and zoom buttons sat on top of the merge icon and "Merge Revisions for".
+- **Why it happened:** the window hides the system title strip and puts its buttons in the app's top bar, but the merge view covers that bar with its own toolbar, which left no room for them.
+- **The fix and why we chose it:** the merge view's top bar is now an `AppHeader` with `windowControls`, like the `git mergetool` window, so it leaves room for the buttons, moves the window and loses the room in full screen.

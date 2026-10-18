@@ -1,6 +1,6 @@
-<!-- Generated from docs/wiki in shibbirweb/git-manager. Do not edit it in the wiki: the next publish overwrites it. -->
+<!-- Generated from docs/wiki in shibbirweb/nibtree. Do not edit it in the wiki: the next publish overwrites it. -->
 
-Git Manager shows a submodule twice: as its own repository in the workspace, and as one entry in its parent's changes. Submodule commands run in the parent through the git CLI. For the user side, see [Submodules](Submodules).
+Nibtree shows a submodule twice: as its own repository in the workspace, and as one entry in its parent's changes. Submodule commands run in the parent through the git CLI. For the user side, see [Submodules](Submodules).
 
 ## Why we need it
 

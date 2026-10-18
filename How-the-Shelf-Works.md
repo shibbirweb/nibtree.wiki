@@ -1,16 +1,16 @@
-<!-- Generated from docs/wiki in shibbirweb/git-manager. Do not edit it in the wiki: the next publish overwrites it. -->
+<!-- Generated from docs/wiki in shibbirweb/nibtree. Do not edit it in the wiki: the next publish overwrites it. -->
 
-The shelf is JetBrains' Shelve Changes: chosen files are saved as a named patch and taken out of the work tree, then applied again later, in full or file by file. For the user side, see [Shelf](Shelf).
+The shelf is Shelve Changes: chosen files are saved as a named patch and taken out of the work tree, then applied again later, in full or file by file. For the user side, see [Shelf](Shelf).
 
 ## Why we need it
 
-Git's stash (see [How Stashes Work](How-Stashes-Work)) is all or nothing in our UI, has no names beyond a message, and hides its files. People coming from JetBrains expect to shelve a few files, keep a copy without reverting, see each shelved file's diff and unshelve only part of it. A patch on disk gives all of that with plain git commands, and it survives `git stash clear`.
+Git's stash (see [How Stashes Work](How-Stashes-Work)) is all or nothing in our UI, has no names beyond a message, and hides its files. People expect to shelve a few files, keep a copy without reverting, see each shelved file's diff and unshelve only part of it. A patch on disk gives all of that with plain git commands, and it survives `git stash clear`.
 
 ## How it works
 
 ### Storage
 
-`shelf/store.rs` keeps every shelved change list in `<common git dir>/gitmanager-shelf/`:
+`shelf/store.rs` keeps every shelved change list in `<common git dir>/nibtree-shelf/`:
 
 - `<id>.patch`: one `git diff --binary` patch, one section per file;
 - `<id>.json`: `{ version, id, name, createdAt, branch, headCommit, files }`, each file with `path`, `oldPath`, `change`, `binary` and `oldId` (the blob it started from), in patch order.
@@ -24,7 +24,7 @@ sequenceDiagram
     participant UI as ShelveDialog
     participant CMD as commands/shelf.rs
     participant Git as git CLI
-    participant Disk as gitmanager-shelf
+    participant Disk as nibtree-shelf
     UI->>CMD: shelve_changes(repo, name, files, keep)
     CMD->>CMD: select: split tracked and untracked, refuse conflicts
     CMD->>Git: add --intent-to-add (scratch index, new files only)
@@ -83,10 +83,10 @@ Conflicts come back as `OpOutcome { conflicts: true }`, so `repoStore.runOp` ope
 | `src-tauri/src/shelf/patch.rs` | Splitting patches, reading ids and hunks, rebuilding sides |
 | `src-tauri/src/git/cli.rs` | `run_with_env`, `run_bytes_with_env`, `run_with_stdin`, `run_raw` |
 | `src/lib/shelf/ShelveDialog.svelte` | The Shelve Changes dialog |
-| `src/lib/shelf/ShelfPanel.svelte` | The Shelf tab of the bottom panel |
+| `src/lib/shelf/ShelfPanel.svelte` | The Shelf tab of the bottom panel: a library `List` (role tree) of `Row`s |
 | `src/lib/shelf/ShelfDiffTab.svelte` | The read-only "Shelved:" tab |
 | `src/lib/shelf/shelfActions.svelte.ts` | Open dialog, Show Shelf, unshelve, rename, delete, `shelfState.version` |
-| `src/lib/shelf/shelfModel.ts` | Default name, candidates, letters, selection |
+| `src/lib/shelf/shelfModel.ts` | Default name, candidates, the tree's rows, selected files |
 | `src/lib/views/changes/repoMenu.ts`, `RepoSection.svelte` | The Stash submenu items and the file menu item |
 | `src/lib/menu/menuSpec.ts`, `menuActions.ts` | Git > Uncommitted Changes items |
 
@@ -100,7 +100,7 @@ Conflicts come back as `OpOutcome { conflicts: true }`, so `repoStore.runOp` ope
 
 **Rebuild diffs in Rust.** Show Diff needs the original blob and the hunks, both of which the backend already has. The frontend gets an ordinary `FileDiff`.
 
-**Unshelving does not stage.** Like JetBrains, the changes come back to the work tree only (a clean `git apply` without `--index`), so new files are untracked again. Shelving resets the index of its paths to HEAD, so the staged and unstaged split is not kept.
+**Unshelving does not stage.** The changes come back to the work tree only (a clean `git apply` without `--index`), so new files are untracked again. Shelving resets the index of its paths to HEAD, so the staged and unstaged split is not kept.
 
 **Conflicts keep the shelf.** Removing a shelved change only after a clean apply means a conflicted unshelve can always be retried or undone.
 
@@ -111,7 +111,7 @@ Conflicts come back as `OpOutcome { conflicts: true }`, so `repoStore.runOp` ope
 - `src-tauri/src/commands/shelf.rs`: a round trip of every kind of change (modified, added, deleted, renamed, binary, staged and unstaged); keep in working tree; a partial unshelve keeps the other files; an unshelve onto changed lines stops with conflicts and keeps the shelf; refusing nothing, conflicts and escaping paths; shelving before the first commit; Show Diff rebuilding both sides; rename and delete; the raw listing parser.
 - `src-tauri/src/shelf/store.rs`: ids are checked before touching files, names are trimmed and required, older JSON without optional fields still reads.
 - `src-tauri/src/shelf/patch.rs`: splitting, ids, binary and hunks, missing final newlines, new files, CRLF line endings.
-- `src/lib/shelf/shelfModel.test.ts`: default names, labels, candidates and the file selection.
+- `src/lib/shelf/shelfModel.test.ts`: default names, labels, candidates, the rows and the selected files.
 
 ## Keeping this page in sync
 

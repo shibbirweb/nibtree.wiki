@@ -1,4 +1,4 @@
-<!-- Generated from docs/wiki in shibbirweb/git-manager. Do not edit it in the wiki: the next publish overwrites it. -->
+<!-- Generated from docs/wiki in shibbirweb/nibtree. Do not edit it in the wiki: the next publish overwrites it. -->
 
 The bugs found in [folder watching](How-Folder-Watching-Works) and in the views that follow it, what caused each, and why we fixed it the way we did.
 

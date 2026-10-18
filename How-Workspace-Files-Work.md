@@ -1,6 +1,6 @@
-<!-- Generated from docs/wiki in shibbirweb/git-manager. Do not edit it in the wiki: the next publish overwrites it. -->
+<!-- Generated from docs/wiki in shibbirweb/nibtree. Do not edit it in the wiki: the next publish overwrites it. -->
 
-A workspace file saves a set of folders, so the user can reopen them in one click. Git Manager writes `.gitmanager-workspace` files and also reads and updates VS Code `.code-workspace` files. This page also covers which folders reopen when the app starts. The rest of the workspace is in [How workspaces work](How-Workspaces-Work), and the user side in [Workspaces](Workspaces).
+A workspace file saves a set of folders, so the user can reopen them in one click. Nibtree writes `.nibtree-workspace` files and also reads and updates VS Code `.code-workspace` files. This page also covers which folders reopen when the app starts. The rest of the workspace is in [How workspaces work](How-Workspaces-Work), and the user side in [Workspaces](Workspaces).
 
 ## Why we need it
 

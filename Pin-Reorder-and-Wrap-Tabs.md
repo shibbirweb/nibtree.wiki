@@ -1,10 +1,10 @@
-<!-- Generated from docs/wiki in shibbirweb/git-manager. Do not edit it in the wiki: the next publish overwrites it. -->
+<!-- Generated from docs/wiki in shibbirweb/nibtree. Do not edit it in the wiki: the next publish overwrites it. -->
 
 Keep the files you always need at the front of the tab strip, put tabs in the order you like, and choose whether a long row of tabs scrolls or wraps. This page covers the tab strip above the editor. Opening, saving and closing files is in [Editor and Tabs](Editor-and-Tabs).
 
 ## Move a tab
 
-Drag a tab left or right, like in JetBrains IDEs:
+Drag a tab left or right:
 
 - Press on a tab and move the mouse a little. The tab lifts and follows the pointer, and the other tabs slide aside to show where it will land.
 - Let go to drop it there. The tab you dragged becomes the tab on screen.
@@ -33,7 +33,7 @@ Pinning a preview tab (the one in italics) also keeps it open. Pinned tabs stay 
 
 ## Wrap tabs
 
-By default, tabs that do not fit stay in one row and you scroll through them with the mouse wheel. Turn on **Settings > Editor > Wrap tabs** to show them on more rows instead, like VS Code:
+By default, tabs that do not fit stay in one row and you scroll through them with the mouse wheel. Turn on **Settings > Editor > Wrap tabs** to show them on more rows instead:
 
 [TODO:tabs-wrapped.png]
 

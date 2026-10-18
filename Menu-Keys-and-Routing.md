@@ -1,6 +1,6 @@
-<!-- Generated from docs/wiki in shibbirweb/git-manager. Do not edit it in the wiki: the next publish overwrites it. -->
+<!-- Generated from docs/wiki in shibbirweb/nibtree. Do not edit it in the wiki: the next publish overwrites it. -->
 
-Most keys in Git Manager exist twice: as a handler in the page (the editor's keymaps, the window shortcuts) and as an accelerator on a native menu item. This page explains how one key press ends up running exactly one of them. The menu bar itself is in [How the menus work](How-the-Menus-Work).
+Most keys in Nibtree exist twice: as a handler in the page (the editor's keymaps, the window shortcuts) and as an accelerator on a native menu item. This page explains how one key press ends up running exactly one of them. The menu bar itself is in [How the menus work](How-the-Menus-Work).
 
 ## The page first, the menu second
 
@@ -22,7 +22,7 @@ sequenceDiagram
 
 On macOS the web view sees a key equivalent first and passes it to the menu only when the page leaves it unhandled. That gives three simple rules:
 
-- **A key the page handles calls `preventDefault`.** `onKeydown` in `Workspace.svelte` does that for every shortcut `workspaceShortcut` recognizes, and CodeMirror does it for its keymaps. The menu item with the same accelerator then never runs as well.
+- **A key the page handles calls `preventDefault`.** `onKeydown` in `workspaceLife.svelte.ts` does that for every shortcut `workspaceShortcut` recognizes, and CodeMirror does it for its keymaps. The menu item with the same accelerator then never runs as well.
 - **An accelerator only the menu knows still works everywhere.** Cmd+W, Option+Cmd+S and Cmd+= reach the menu from the editor, the terminal or a text field, because nothing in the page claims them.
 - **Both routes call the same function.** The View and Edit items call `runWorkspaceShortcut`, the Code items call `runEditorCommand`, File > Save calls `fileCommands.save`. So it does not matter which route fires.
 
@@ -78,7 +78,7 @@ Menu rows are read from the menu bar's own data, so they cannot drift from the r
 
 **Double Shift is not a menu key.** Menus cannot show it, so the label reads "Search Everywhere (Double Shift)".
 
-**Left out on purpose.** JetBrains keys that clash with macOS or the editor, such as Cmd+Backspace for Delete Line (it deletes to the line start on macOS) and Cmd+- and Cmd+= for folding (they zoom the editor font).
+**Left out on purpose.** IDE keys that clash with macOS or the editor, such as Cmd+Backspace for Delete Line (it deletes to the line start on macOS) and Cmd+- and Cmd+= for folding (they zoom the editor font).
 
 **One list for the shortcuts window.** Help > Keyboard Shortcuts builds its menu sections from `menuSpec`, so a menu key is always listed as the menu has it. The keys no menu shows are written by hand in `src/lib/help/shortcuts.ts` and must be kept in step with their handlers; keys that differ by platform (Next Tab, Previous Tab) follow the Window menu, and `shortcuts.test.ts` checks that.
 

@@ -1,10 +1,10 @@
-<!-- Generated from docs/wiki in shibbirweb/git-manager. Do not edit it in the wiki: the next publish overwrites it. -->
+<!-- Generated from docs/wiki in shibbirweb/nibtree. Do not edit it in the wiki: the next publish overwrites it. -->
 
 Markdown files open with a formatting toolbar and three views: the text, the text beside a live preview, or a rich text editor that edits the rendered page. For the user side, see [Markdown Editor](Markdown-Editor). The rich editor has its own chapter: [How the Rich Markdown Editor Works](How-the-Rich-Markdown-Editor-Works).
 
 ## Why we need it
 
-Most repositories keep their README and docs in Markdown. Raw text is tiring to read, and checking a table or a diagram in a browser breaks the flow. JetBrains IDEs and VS Code show a preview next to the text. Previewing cloned files is also a security surface, since Markdown may carry raw HTML.
+Most repositories keep their README and docs in Markdown. Raw text is tiring to read, and checking a table or a diagram in a browser breaks the flow. Code editors show a preview next to the text. Previewing cloned files is also a security surface, since Markdown may carry raw HTML.
 
 ## How it works
 
@@ -15,10 +15,11 @@ flowchart TD
   FV["FileView (Markdown tab)"] --> TB["MarkdownToolbar"]
   FV --> CM["CodeMirror text editor<br/>(the real file)"]
   FV -->|"split, tab on screen"| MP["MarkdownPreview.svelte"]
+  MP --> LP["library MarkdownPreview"]
   FV -->|"preview, tab on screen"| RV["RichMarkdownView.svelte"]
   TB -->|"text modes: format.ts"| CM
   TB -->|"preview mode: onRichFormat"| RV
-  MP --> DOM["previewDom.ts"]
+  LP --> DOM["previewDom.ts"]
   DOM --> R["render.ts (markdown-it)"]
   DOM --> S["sanitize.ts (DOMPurify)"]
   DOM --> M["mermaid.ts"]
@@ -26,11 +27,11 @@ flowchart TD
   RV -->|"edits as source changes"| CM
 ```
 
-The text editor always exists, hidden in Preview Only, so save, undo, dirty state and diffs keep one source of truth.
+The text editor always exists, hidden in the Rich Editor, so save, undo, dirty state and diffs keep one source of truth.
 
 ### The toolbar and keys
 
-`MarkdownToolbar.svelte` runs pure commands from `markdown/format.ts` (`toggleInline`, `toggleLink`, `setHeading`, `toggleLinePrefix`, `toggleCodeBlock`, `insertTable`). Each returns one `TransactionSpec`: one undo step, every cursor. In Preview mode the buttons call `onRichFormat` instead. The view switch sits in FileView's path bar. A Markdown editor adds Cmd+B (bold), Cmd+I (italic, in place of Select Parent Syntax) and Cmd+K (link).
+`MarkdownToolbar.svelte` runs pure commands from `markdown/format.ts` and `formatLines.ts` (`toggleInline`, `toggleLink`, `setHeading`, `toggleLinePrefix`, `toggleCodeBlock`, `insertTable`). Each returns one `TransactionSpec`: one undo step, every cursor. In Preview mode the buttons call `onRichFormat` instead. The view switch sits in FileView's path bar. A Markdown editor adds Cmd+B (bold), Cmd+I (italic, in place of Select Parent Syntax) and Cmd+K (link).
 
 ### The preview pipeline
 
@@ -76,7 +77,7 @@ Memory follows the screen, not the file length:
 - **Hidden tabs free their preview.** `FileView` mounts `MarkdownPreview` or `RichMarkdownView` only while `isActive`, and keeps the place (`onLeave`, `initialLine`, `richScroll`).
 - **Diagrams and images draw near the screen only.** `nearScreen.ts` has a `NearScreen` class: each preview or rich editor makes one, with one `IntersectionObserver` and a margin of one screen. Far diagrams are freed by `releaseDiagram`, which keeps their height; unused image data URLs are dropped.
 - **The mermaid cache is capped** at 24 entries and 2,000,000 characters and goes with the diagram frame.
-- **Off-screen blocks are not painted:** `content-visibility: auto` in `body.css` and `RichMarkdownView`.
+- **Off-screen blocks are not painted:** `content-visibility: auto` in the library's `markdown.css` and `markdown-rich.css`.
 
 Headless Chrome, 40 diagrams: 1 to 2 SVGs and 442 to 644 elements instead of 40 SVGs and 8,562 elements.
 
@@ -85,21 +86,23 @@ Headless Chrome, 40 diagrams: 1 to 2 SVGs and 442 to 644 elements instead of 40 
 | File | What it does |
 | --- | --- |
 | `src/lib/views/files/FileView.svelte` | Mode and its switch, split size, mounting, keys |
-| `src/lib/views/files/MarkdownToolbar.svelte`, `MarkdownPreview.svelte` | Toolbar; preview timing, scroll sync, clicks |
-| `src/lib/markdown/format.ts` | Text formatting commands |
-| `src/lib/markdown/render.ts`, `engine.ts`, `previewDom.ts`, `sanitize.ts` | Rendering, the lazy chunk, segment updates, DOMPurify |
-| `src/lib/markdown/mermaid.ts`, `nearScreen.ts` | Diagrams (through a hidden frame), near-screen drawing |
-| `src/lib/markdown/links.ts`, `slug.ts`, `highlight.ts` | Links and images, heading ids, code colors |
-| `src/lib/markdown/scrollSync.ts`, `editorScroll.ts`, `body.css` | Scroll sync, shared page styles |
+| `src/lib/views/files/MarkdownToolbar.svelte`, `MarkdownPreview.svelte` | Toolbar; the app's preview side |
+| `ui/web/src/lib/components/MarkdownPreview.svelte` | Render timing, scroll sync, clicks |
+| `ui/web/src/lib/markdown/format.ts`, `formatLines.ts` | Formatting commands |
+| `ui/web/src/lib/markdown/render.ts`, `engine.ts`, `previewDom.ts`, `previewImages.ts`, `sanitize.ts` | Rendering, the lazy chunk, segment updates, DOMPurify |
+| `ui/web/src/lib/markdown/mermaid.ts`, `nearScreen.ts` | Diagrams (through a hidden frame), near-screen drawing |
+| `ui/web/src/lib/markdown/links.ts`, `slug.ts`, `highlight.ts` | Links and images, heading ids, code colors |
+| `ui/web/src/lib/markdown/scrollSync.ts`, `editorScroll.ts`, `previewScrollSync.ts` | Scroll sync (the page styles are the UI library's `markdown.css`) |
+| `src/lib/markdown/markdownContext.ts` | Dark page, links, images, diagram frame |
 | `src-tauri/src/commands/files.rs`, `images.rs` | `read_image_data_url`, local images as data URLs |
 
 ## Design decisions
 
-**Lazy chunks.** markdown-it and DOMPurify load on the first preview, mermaid on the first diagram, Milkdown on the first Preview Only. `vite.config.js` lists them in `optimizeDeps` so the dev server does not reload on first use.
+**Lazy chunks.** markdown-it and DOMPurify load on the first preview, mermaid on the first diagram, TipTap on the first Rich Editor. `vite.config.js` lists them in `optimizeDeps` so the dev server does not reload on first use.
 
 **Remote images are never loaded.** Opening a file must not contact a server or reveal that you read it.
 
-**What stays after first use.** markdown-it (about 2 MB) and Milkdown (about 8 MB) keep their heap until the app quits. Mermaid lives in a disposable frame ([How Markdown diagrams work](How-Markdown-Diagrams-Work)).
+**What stays after first use.** markdown-it (about 2 MB) and TipTap keep their heap until the app quits. Mermaid lives in a disposable frame ([How Markdown diagrams work](How-Markdown-Diagrams-Work)).
 
 **Fast scrolling in WebKit.** WebKit's WebContent process peaks at 400 to 650 MB while a 35 KB README is scrolled fast, and settles at 60 to 200 MB after. Plain HTML without our code does the same (runs are noisy: 98 MB and 444 MB for one setup), so it looks like WebKit's own. `content-visibility: auto` is a candidate fix still under test; re-measure in the real app with the MCP tools `scroll_view` and `sample_memory` or the memory log ([Debugging](Debugging)).
 
@@ -119,7 +122,7 @@ Headless Chrome, 40 diagrams: 1 to 2 SVGs and 442 to 644 elements instead of 40 
 **Cmd+B hid the sidebar instead of making text bold.**
 - **The issue:** the Bold tooltip says Cmd+B, but in the text editor it hid the sidebar.
 - **Why it happened:** the Markdown keymap bound only Cmd+I and Cmd+K.
-- **The fix and why we chose it:** it binds Cmd+B and prevents the default, so the sidebar key skips it ([Menu Keys and Routing](Menu-Keys-and-Routing)). One bold key in both editors, like VS Code, beats a tooltip per mode.
+- **The fix and why we chose it:** it binds Cmd+B and prevents the default, so the sidebar key skips it ([Menu Keys and Routing](Menu-Keys-and-Routing)). One bold key in both editors, beats a tooltip per mode.
 
 **Memory grew with long Markdown files and open Markdown tabs.**
 - **The issue:** the memory readout kept climbing while a long file with many mermaid diagrams was open, and every open Markdown tab added more.

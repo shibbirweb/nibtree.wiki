@@ -1,11 +1,12 @@
-<!-- Generated from docs/wiki in shibbirweb/git-manager. Do not edit it in the wiki: the next publish overwrites it. -->
+<!-- Generated from docs/wiki in shibbirweb/nibtree. Do not edit it in the wiki: the next publish overwrites it. -->
 
-Git Manager has one version number and one changelog. Both are moved by tools, not by hand, so they can never disagree. This page explains where they live, every command of `scripts/version.ts`, and the rules for writing the changelog.
+Nibtree has one version number and one changelog. Both are moved by tools, not by hand, so they can never disagree. This page explains where they live, every command of `scripts/version.ts`, and the rules for writing the changelog.
 
-## One version, three files
+## One version, four files
 
 - **`src-tauri/Cargo.toml` is the source of truth.** Tauri builds the app with this version (`tauri.conf.json` has none of its own), the About screen shows it, and the update check compares against it.
 - **`package.json`** and the crate's entry in **`src-tauri/Cargo.lock`** carry the same number, so nothing drifts.
+- **`npm/nibtree/package.json`**, the browser version's npm launcher, has it too, and pins each platform package to it ([Browser Version Packages](Browser-Version-Packages)).
 
 Never edit these by hand. Use `bun scripts/version.ts set x.y.z`, or better, let the release workflows move the version (see [Releases and CI](Releases-and-CI)). CI runs `bun scripts/version.ts check` on every push and pull request.
 
@@ -18,8 +19,8 @@ All of them run from the repository root with `bun scripts/version.ts <command>`
 | Command | What it does |
 | --- | --- |
 | `show` | prints the version from `Cargo.toml` |
-| `check` | lists the version in all three files, marks any that disagree, exits 1 if one does |
-| `set x.y.z` | writes the version into all three files, then runs `check` |
+| `check` | lists the version in all four files, marks any that disagree, exits 1 if one does |
+| `set x.y.z` | writes the version into all four files, then runs `check` |
 | `notes [x.y.z]` | prints a changelog section: Unreleased by default, or the given version |
 | `pending` | says whether a release is due and what it would be |
 | `bump <level>` | moves to the next version: `beta`, `release`, `patch`, `minor`, `major` or an exact `x.y.z` |
@@ -33,9 +34,10 @@ $ bun scripts/version.ts show
 0.1.0-beta.2
 
 $ bun scripts/version.ts check
-  src-tauri/Cargo.toml  0.1.0-beta.2
-  src-tauri/Cargo.lock  0.1.0-beta.2
-  package.json          0.1.0-beta.2
+  src-tauri/Cargo.toml      0.1.0-beta.2
+  src-tauri/Cargo.lock      0.1.0-beta.2
+  package.json              0.1.0-beta.2
+  npm/nibtree/package.json  0.1.0-beta.2
 
 all files agree on 0.1.0-beta.2
 
@@ -114,7 +116,7 @@ flowchart LR
 
 ## Lessons learned
 
-**`Cargo.lock` is rewritten as text.** The first `set` ran `cargo update --package git-manager --offline` after editing `Cargo.toml`. That meant the release runners needed Rust just to change a number. Now `setCargoLockVersion` replaces only the version line of our own crate's entry in `Cargo.lock`. That entry has no checksum, so nothing else needs to change, and CI's `--locked` builds would catch a broken lockfile at once.
+**`Cargo.lock` is rewritten as text.** The first `set` ran `cargo update --package nibtree --offline` after editing `Cargo.toml`. That meant the release runners needed Rust just to change a number. Now `setCargoLockVersion` replaces only the version line of our own crate's entry in `Cargo.lock`. That entry has no checksum, so nothing else needs to change, and CI's `--locked` builds would catch a broken lockfile at once.
 
 **Dating the changelog twice would duplicate a section.** If `bump release` ran again for a version that was already dated, it would add a second `## [x.y.z]` heading and the notes would be split or repeated. So `bump` refuses when the changelog already has a section for the target version: that version looks released already.
 

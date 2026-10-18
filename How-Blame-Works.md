@@ -1,10 +1,10 @@
-<!-- Generated from docs/wiki in shibbirweb/git-manager. Do not edit it in the wiki: the next publish overwrites it. -->
+<!-- Generated from docs/wiki in shibbirweb/nibtree. Do not edit it in the wiki: the next publish overwrites it. -->
 
-Blame shows who last changed each line, when and in which commit, like GitLens in VS Code: a faint note at the end of the cursor line and an optional gutter, and a click on either opens that commit in the Log. The user side is in [Blame](Blame).
+Blame shows who last changed each line, when and in which commit: a faint note at the end of the cursor line and an optional gutter, and a click on either opens that commit in the Log. The user side is in [Blame](Blame).
 
 ## Why we need it
 
-When a line looks wrong, the first question is "who changed this and why?". The user asked for GitLens: the answer next to the code, and one click to the commit that explains it.
+When a line looks wrong, the first question is "who changed this and why?". The user asked for the answer next to the code, and one click to the commit that explains it.
 
 We run the git CLI (`git blame --porcelain`) instead of libgit2's blame, for three reasons:
 
@@ -44,7 +44,7 @@ The result lives in `blameField`, a StateField. `fromInfo` in `blameModel.ts` ke
 
 | Place | Target |
 | --- | --- |
-| File editor (`FileView.svelte`) | The working text, reloaded after saves, commits and outside changes |
+| File editor (`FileView.svelte`, blame in `fileGitInfo.ts`) | The working text, reloaded after saves, commits and outside changes |
 | Changes diff (`ChangesDiff.svelte`) | The right side: the working tree or the staged text |
 | Log commit diff (`CommitDetails.svelte`) | The file at that commit (`revision` is the commit id), skipped when the new side is empty, as after a deletion |
 
@@ -90,7 +90,7 @@ sequenceDiagram
 
 **Compartments for the switches.** Turning the note or gutter on or off reconfigures the open editor. Rebuilding it would lose the cursor and undo history.
 
-**Cmd+click opens the Log, Cmd+Option-click copies.** The first version copied the hash on click; the user asked for the GitLens behavior. The note needs Cmd so it never catches a click meant for the code (see [Blame Bugs We Fixed](Blame-Bugs-We-Fixed)); gutter blocks open with a plain click.
+**Cmd+click opens the Log, Cmd+Option-click copies.** The first version copied the hash on click; the user asked for it to open the commit instead. The note needs Cmd so it never catches a click meant for the code (see [Blame Bugs We Fixed](Blame-Bugs-We-Fixed)); gutter blocks open with a plain click.
 
 ## Bugs we fixed
 

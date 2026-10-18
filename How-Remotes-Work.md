@@ -1,4 +1,4 @@
-<!-- Generated from docs/wiki in shibbirweb/git-manager. Do not edit it in the wiki: the next publish overwrites it. -->
+<!-- Generated from docs/wiki in shibbirweb/nibtree. Do not edit it in the wiki: the next publish overwrites it. -->
 
 Fetch, Pull and Push are the git actions that talk to the network. They run the real git command line, stream its progress into the header, and refresh the repository when they finish. For the user side, see [Remotes](Remotes).
 
@@ -94,7 +94,7 @@ The arrows in the header, the status bar and the Sync button come from the statu
 | `src/lib/stores/repo.svelte.ts` | `run`, `runOp`, `busy`, `progress` |
 | `src/lib/views/gitActions.ts` | The shared actions, the force push confirm, `syncRepo` |
 | `src/lib/views/changes/sync.ts` | Sync plans and their texts |
-| `src/lib/views/Header.svelte` | The busy pill |
+| `src/lib/views/Header.svelte` | The busy text, through the library's `AppHeader` |
 | `src/lib/ui/toast.svelte.ts`, `src/lib/ui/Toasts.svelte` | The success, info and error toasts that `run` and `runOp` show |
 
 ## Design decisions

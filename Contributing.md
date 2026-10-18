@@ -1,4 +1,4 @@
-<!-- Generated from docs/wiki in shibbirweb/git-manager. Do not edit it in the wiki: the next publish overwrites it. -->
+<!-- Generated from docs/wiki in shibbirweb/nibtree. Do not edit it in the wiki: the next publish overwrites it. -->
 
 Thank you for helping! This page lists the rules for code, commits and pull requests. Each rule has a short reason, because a rule you understand is easier to follow. The same rules are in `CLAUDE.md` at the repository root, which is worth reading once.
 
@@ -12,6 +12,8 @@ Thank you for helping! This page lists the rules for code, commits and pull requ
 
 These are organization rules and apply to TypeScript, Svelte, JavaScript and Rust alike.
 
+Layout is not a matter of taste: Prettier (`.prettierrc.json`, with the Svelte plugin) formats `src/`, `ui/` and `scripts/` at 120 columns with semicolons, trailing commas and double quotes. Run `bun run format` before you commit; CI runs `bun run format:check` and fails on any file it would change. Generated files and the hand-compacted design token JSON are listed in `.prettierignore`.
+
 - **Every `if` has braces.** No single-line `if` without a block. When someone later adds a second line, it can never fall outside the condition by accident.
 - **End statements with semicolons** in TS and JS. Relying on automatic semicolon insertion causes rare but confusing bugs.
 - **Put a trailing comma after the last item** of multi-line objects, arrays and argument lists. Adding an item then changes one line in the diff, not two.
@@ -20,7 +22,7 @@ These are organization rules and apply to TypeScript, Svelte, JavaScript and Rus
 - **Never use the em-dash character**, anywhere: code, comments, UI text, commits, docs. Use a colon, a comma or a hyphen. It keeps text consistent and easy to type, and the wiki check rejects it.
 - **Comments are sparse and explain why.** The code already says what it does.
 - **Svelte 5 runes only** (`$state`, `$derived`, `$effect`, `$props`), `onclick`-style attributes and no `export let`. Use `$state.raw` for big arrays and objects that are replaced. See [Frontend](Frontend).
-- **Colors come from the CSS tokens** in `src/app.css`, so light and dark themes both keep working.
+- **Colors come from the CSS tokens** in the UI library's `styles/colors.css`, so light and dark themes both keep working.
 - **UI text is short and plain.** Destructive actions ask first with `dialogs.confirm({ danger: true })`.
 - **Put tricky logic in a pure `.ts` module with a test.** See [Testing](Testing).
 - **Keep platform-specific code behind `cfg` or runtime checks.** Windows and Linux builds are planned.
@@ -84,7 +86,7 @@ Why does the type matter so much? The release tools read it. `feat` and `fix` de
 
 Issues use the forms in `.github/ISSUE_TEMPLATE/`:
 
-- **`bug_report.yml`** (labeled `bug`, titled `[Bug]: ...`) asks what happened, the steps to reproduce, the Git Manager version, the operating system, the `git --version` output and any screenshots. Report a Bug in the app (Settings, About, the status bar help menu or the welcome screen) opens this form with the version and operating system already filled in, using the field ids `version` and `platform` (see `bugReportUrl` in `src/lib/update/releases.ts`). Keep those ids if you edit the form, or the pre-filling stops working.
+- **`bug_report.yml`** (labeled `bug`, titled `[Bug]: ...`) asks what happened, the steps to reproduce, the Nibtree version, the operating system, the `git --version` output and any screenshots. Report a Bug in the app (Settings, About, the status bar help menu or the welcome screen) opens this form with the version and operating system already filled in, using the field ids `version` and `platform` (see `bugReportUrl` in `src/lib/update/releases.ts`). Keep those ids if you edit the form, or the pre-filling stops working.
 - **`feature_request.yml`** (labeled `enhancement`, titled `[Feature]: ...`) asks what the person wants to do, how it should work and what they tried instead. The app links to it from the same places.
 - **`config.yml`** keeps blank issues allowed and adds a link to the releases page, for people looking for release notes.
 
@@ -103,7 +105,7 @@ A good test plan looks like this:
 ```text
 ## Test plan
 
-- bun run check, bun run test, cargo test and cargo clippy are clean
+- bun run format:check, bun run check, bun run test, cargo test and cargo clippy are clean
 - Opened scripts/make-conflict-repo.sh output and resolved both.txt in the merge tool
 - Not checked: the dark theme colors of the new button
 ```

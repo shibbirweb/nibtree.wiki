@@ -1,6 +1,6 @@
-<!-- Generated from docs/wiki in shibbirweb/git-manager. Do not edit it in the wiki: the next publish overwrites it. -->
+<!-- Generated from docs/wiki in shibbirweb/nibtree. Do not edit it in the wiki: the next publish overwrites it. -->
 
-Several items of the [Git Menu](Git-Menu) open a dialog, like their counterparts in JetBrains IDEs. They all work the same way:
+Several items of the [Git Menu](Git-Menu) open a dialog. They all work the same way:
 
 - **Esc** cancels and **Cmd+Enter** runs the main button.
 - Most of them show, at the bottom, the git command they will run. You can select and copy it, and it is a good way to learn git.
@@ -121,7 +121,7 @@ Type HEAD, a commit id or a branch, or use **Commit...** and **Branch...** to pi
 
 ## Clone
 
-**Git > Clone...** copies a repository from a server into a new folder, even with no folder open. **Clone Repository...** on the welcome screen opens the same dialog.
+**Git > Clone...** copies a repository from a server into a new folder, even with no folder open. **Clone** on the [welcome screen](Welcome-Screen) opens the same dialog.
 
 ![The Clone dialog](images/git-clone-dialog.png)
 
@@ -131,7 +131,7 @@ Paste the **Repository URL**. **Clone into folder** starts next to the open fold
 
 While it clones you see git's progress. **Cancel** stops git and removes the folder it was creating. When the clone is done, choose **Open in This Window**, **Add to Workspace** (only when a folder is open) or **Not Now**.
 
-Scripts and AI tools can clone too, with `git-manager cli clone` or the `clone_repository` tool. See [MCP Server and Command Line Tool](MCP-and-CLI).
+Scripts and AI tools can clone too, with `nibtree cli clone` or the `clone_repository` tool. See [MCP Server and Command Line Tool](MCP-and-CLI).
 
 ## Related
 

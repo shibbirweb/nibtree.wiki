@@ -1,6 +1,6 @@
-<!-- Generated from docs/wiki in shibbirweb/git-manager. Do not edit it in the wiki: the next publish overwrites it. -->
+<!-- Generated from docs/wiki in shibbirweb/nibtree. Do not edit it in the wiki: the next publish overwrites it. -->
 
-The terminal does more than run a shell. You can split it, search its output, Cmd+click file paths, drop files on it and rename it, much like the terminals in VS Code and JetBrains IDEs. The basics (opening, the header, several terminals, editor tabs) are on [Terminal](Terminal).
+The terminal does more than run a shell. You can split it, search its output, Cmd+click file paths, drop files on it and rename it. The basics (opening, the header, several terminals, editor tabs) are on [Terminal](Terminal).
 
 Every optional part has a switch in Settings, Terminal. A part that is off is not loaded at all, so it uses no memory. See [Terminal, GitHub and Automation Settings](Settings-Terminal-and-Automation#terminal).
 
@@ -8,7 +8,7 @@ Every optional part has a switch in Settings, Terminal. A part that is off is no
 
 Split a terminal to see two shells side by side, for example a dev server next to your git commands.
 
-[TODO: screenshot terminal-split.png, two split terminals with the list (`bun scripts/screenshots.ts terminal-split`)]
+![Two split terminals with the terminal list](images/terminal-split.png)
 
 *Two split terminals side by side. In the list on the right, a thin line joins the split pair; the third terminal stands alone.*
 
@@ -28,7 +28,7 @@ Double-click a name in the terminal list, or the name in the header when there i
 
 Press **Cmd+F** in a terminal (Ctrl+Shift+F on Windows and Linux), or right-click and choose **Find...**. A small bar opens in the top right corner of the terminal.
 
-[TODO: screenshot terminal-find.png, the find bar over the terminal (`bun scripts/screenshots.ts terminal-find`)]
+![The find bar over the terminal](images/terminal-find.png)
 
 *Find in the terminal: every match is highlighted, the current one stronger, with the count beside the field.*
 
@@ -66,7 +66,7 @@ Right-click inside a terminal for **Copy**, **Paste**, **Select All**, **Clear**
 - **Split Terminal**: only in the panel.
 - **Rename...**
 - **Move Terminal into Editor Area** or **Move Terminal into Panel**.
-- **Kill Terminal**: closes at once, without asking, like VS Code.
+- **Kill Terminal**: closes at once, without asking.
 
 A row in the terminal list, and the name in the header, have the same terminal items.
 

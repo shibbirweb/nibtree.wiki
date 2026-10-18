@@ -1,10 +1,10 @@
-<!-- Generated from docs/wiki in shibbirweb/git-manager. Do not edit it in the wiki: the next publish overwrites it. -->
+<!-- Generated from docs/wiki in shibbirweb/nibtree. Do not edit it in the wiki: the next publish overwrites it. -->
 
-When a merge, rebase, cherry-pick or revert stops on conflicts, Git Manager shows a banner, a Conflicts dialog and inline editor actions, and lets you continue or abort. The merge tool has its own page, [How the merge tool works](How-the-Merge-Tool-Works). The user side is in [Resolving Conflicts](Resolving-Conflicts).
+When a merge, rebase, cherry-pick or revert stops on conflicts, Nibtree shows a banner, a Conflicts dialog and inline editor actions, and lets you continue or abort. The merge tool has its own page, [How the merge tool works](How-the-Merge-Tool-Works). The user side is in [Resolving Conflicts](Resolving-Conflicts).
 
 ## Why we need it
 
-Resolving conflicts is the reason this app exists, and different conflicts need different tools: **whole files** (yours or theirs, the only option for binary and "deleted on one side" conflicts), **inline markers** in the editor, like VS Code, and **the merge tool** for real conflicts in a file.
+Resolving conflicts is the reason this app exists, and different conflicts need different tools: **whole files** (yours or theirs, the only option for binary and "deleted on one side" conflicts), **inline markers** in the editor, and **the merge tool** for real conflicts in a file.
 
 Git stays in charge: we read its state and run its own `--continue`, `--abort` and `--skip`, so the result matches the terminal.
 
@@ -77,7 +77,8 @@ In `FileView.svelte`, a file with markers or one git lists as conflicted gets a 
 | `src/lib/merge/ConflictsDialog.svelte` | The file list, Accept Yours or Theirs, Merge, and Continue once all are resolved |
 | `src/lib/editor/conflictMarkers.ts` | Pure marker parser and resolution edits |
 | `src/lib/editor/conflictDecorations.ts` | CodeMirror field, decorations, action widgets, `barWidth` |
-| `src/lib/views/files/FileView.svelte` | Accept All, Resolve in Merge Tool, Mark as Resolved |
+| `src/lib/views/files/FileView.svelte` | The conflict strip: Accept All, Resolve in Merge Tool, Mark as Resolved |
+| `src/lib/views/files/fileMenus.ts`, `fileSave.svelte.ts` | Resolve in Merge Tool asks about unsaved edits; Mark as Resolved writes and stages |
 
 ## Design decisions
 

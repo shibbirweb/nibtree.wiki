@@ -1,4 +1,4 @@
-<!-- Generated from docs/wiki in shibbirweb/git-manager. Do not edit it in the wiki: the next publish overwrites it. -->
+<!-- Generated from docs/wiki in shibbirweb/nibtree. Do not edit it in the wiki: the next publish overwrites it. -->
 
 Commands for branches, merging and rebasing, the network, remotes, clone, patches and tags. How to read the columns, the events and the channels are explained in [Commands and Events](Commands-and-Events). Most of these back the Git menu, see [How the Git Menu Works](How-the-Git-Menu-Works).
 

@@ -1,16 +1,16 @@
-<!-- Generated from docs/wiki in shibbirweb/git-manager. Do not edit it in the wiki: the next publish overwrites it. -->
+<!-- Generated from docs/wiki in shibbirweb/nibtree. Do not edit it in the wiki: the next publish overwrites it. -->
 
-Settings change how Git Manager looks and behaves, apply at once and are saved. A mark such as **+70 MB** means a setting uses more memory when on ([Memory Use](Memory-Use#settings-that-use-more-memory)).
+Settings change how Nibtree looks and behaves, apply at once and are saved. A mark such as **+70 MB** means a setting uses more memory when on ([Memory Use](Memory-Use#settings-that-use-more-memory)).
 
 ## Open Settings
 
 - Click the gear at the top right of the header (**Settings (Cmd+,)**).
-- Or press Cmd+,, or choose **Git Manager > Settings...** in the menu bar (**File > Settings...** on Windows and Linux).
-- Or click **Settings** on the welcome screen.
+- Or press Cmd+,, or choose **Nibtree > Settings...** in the menu bar (**File > Settings...** on Windows and Linux).
+- Or click the gear on the [welcome screen](Welcome-Screen).
 
-Settings opens on **Appearance**. The **Spaces** item in the status bar opens **Editor**, **Default Shell...** in the terminal panel opens **Terminal**, and **Git Manager > About Git Manager** opens **About**.
+Settings opens on **Appearance**. The status bar's **Spaces** opens **Editor**, the terminal's **Default Shell...** opens **Terminal**, and **About Nibtree** opens **About**.
 
-The sections are on the left, with a [search field](Settings-Search) above them. Press Esc or click the x to close. Drag the title to move the dialog; double-click it to center it.
+The sections are on the left, under a [search field](Settings-Search). Esc or the x closes it. Drag the title to move it; double-click it to center it.
 
 **Reset to Defaults** at the bottom left puts every setting in `settings.json` back to its default, after asking (**Reset Settings**). Panel choices and sizes live in `state.json` and are kept.
 
@@ -23,16 +23,17 @@ The sections are on the left, with a [search field](Settings-Search) above them.
 | Setting | What it does | Default |
 | --- | --- | --- |
 | Theme | **System** follows the system, or pick **Light** or **Dark**. Colors are picked in **Editor**. | System |
-| Rounded panels | Rounded panels with space between them, in any color theme. See [Rounded Panels](Rounded-Panels). | Off |
+| Rounded panels | Rounded panels with space between them. See [Rounded Panels](Rounded-Panels). | Off |
+| Project color in the top bar | A glow in the project's [Welcome](Welcome-Screen) color. | On |
 | File toolbar | **Top**, **Bottom** or **Hidden**, plus switches. See [Navigation Bar](Navigation-Bar#the-file-toolbar-top-bottom-or-hidden). | Top |
 | Interface font size | Size of menus, lists and buttons, 11 to 16 px in half steps. | 13 px |
 | File icons | **No icons**, **Minimal** or **Material Icons** in the file lists. See [File Icons](File-Icons). | No icons |
 
-The theme is also in **View > Appearance**. The sun button in the header (**Toggle light/dark theme**) switches between Light and Dark; pick **System** to follow the system again.
+The theme is also in **View > Appearance**. The sun button in the header (**Toggle light/dark theme**) switches between Light and Dark; **System** follows the system.
 
 ![Dark theme](images/dark-theme.png)
 
-*Git Manager in the dark theme.*
+*Nibtree in the dark theme.*
 
 ## Editor
 
@@ -61,7 +62,7 @@ The theme is also in **View > Appearance**. The sun button in the header (**Togg
 | Word wrap | Wraps long lines in the file editor, also with View > Word Wrap (Option+Z). Diffs and the merge tool never wrap. | Off |
 | Cursor style, width, blinking, smooth caret, caret extra top and bottom | The shape, thickness, blinking and size of the cursor. See [The cursor](Code-Appearance#the-cursor). | Line, 2 px, Blink, Off, 0, 0 |
 | Editing features | Auto-close brackets, completion, fold arrows, indent guides, word highlight, scroll past the end, column selection, a margin line. See [IDE features](Editing-Code#ide-features). | On; margin line off |
-| Markdown preview | How Markdown files open: **Editor only**, **Editor and preview** or **Preview only**. See [Markdown Editor](Markdown-Editor). | Editor and preview |
+| Markdown preview | How Markdown files open: **Editor only**, **Editor and preview** or **Rich editor**. See [Markdown Editor](Markdown-Editor). | Editor and preview |
 | Current line blame | Author, age and commit at the end of the cursor line. Cmd+click it to open the commit in the Log; Cmd+Option-click copies the hash. See [Blame](Blame). | On |
 | Blame gutter | A blame column beside the line numbers. Also the **Blame** button in the editor path bar and the diff toolbar. | Off |
 | Recent Files | Cmd+E lists recent files. See [Recent Files](Recent-Files). | On |
@@ -81,13 +82,16 @@ Type a font list and press Enter, or click a font name below it. **Reset** goes 
 | Setting | What it does | Default |
 | --- | --- | --- |
 | Diff layout | Every diff **Side by side** or **Inline** ([Inline Diffs](Inline-Diffs)); the diff toolbar's buttons set it too. | Side by side |
-| Ignore whitespace in the merge tool | Starts merges with whitespace-only differences hidden. The **Ignore whitespace** button in the [Merge Tool](Merge-Tool) sets it too. | Off |
+| Side by side in Changes, for commits | **3 columns**: the [Staging View](Staging-View), or a commit beside your working tree. | 2, 3 |
+| Merge tool layout | [Merge Tool](Merge-Tool) panes: Columns or Stacked. | Columns |
+| Ignore whitespace in the merge tool | Hides whitespace-only differences when a merge starts; its button sets it too. | Off |
 | Show all branches in the log | Includes every local and remote branch in the [Log](History-and-Log). | On |
 | Sign off commits | Adds a `Signed-off-by` line to every commit (`--signoff`). Also in [Commit Options](Commit-Options). | Off |
+| Commit box | **Single** or **Per repository** ([Commit Box Layout](Commit-Box-Layout)). | Single |
 | GPG sign commits | **Default** follows git's `commit.gpgSign`, **Sign** adds `-S`, **Do not sign** adds `--no-gpg-sign`. | Default |
-| Git Console | Lists the git commands the app runs in a **Git Console** tab next to Terminal; off, nothing is recorded ([Git Console](Git-Console)). | Off |
+| Git Console | Lists the git commands the app runs in a tab next to Terminal; off, nothing is recorded ([Git Console](Git-Console)). | Off |
 
-**Git > Update Project...** remembers merge or rebase (`updateMethod` in `settings.json`, default merge) without a switch here; see [Git Dialogs](Git-Dialogs#update-project).
+**Git > Update Project...** remembers merge or rebase (`updateMethod`, default merge); see [Git Dialogs](Git-Dialogs#update-project).
 
 ## Layout
 
@@ -101,7 +105,7 @@ Type a font list and press Enter, or click a font name below it. **Reset** goes 
 | Confirm drag and drop | Asks before a drag in the Files panel moves files (see [File Operations](File-Operations)). | On |
 | Left sidebar | **Changes**, **Branches** or **Hidden** (also Option+Cmd+B and the activity bar). | Changes |
 
-The two header buttons left of the sun and the gear show or hide the **activity bars**, the icon strips at the window edges (also **View > Left Activity Bar** and **Right Activity Bar**). Drag a panel's edge to resize it; double-click the edge to reset it. All of this is saved in `state.json`, except **Confirm drag and drop**, which is in `settings.json`.
+Two header buttons show or hide the **activity bars**, the icon strips at the window edges (also in the **View** menu). Drag a panel's edge to resize it; double-click to reset. All this is saved in `state.json`, but **Confirm drag and drop** is in `settings.json`.
 
 ## Terminal, GitHub and Automation
 
@@ -109,9 +113,10 @@ The two header buttons left of the sun and the gear show or hide the **activity 
 
 *Automation: the MCP server, the command line tool and the memory log, all off by default.*
 
-- **Terminal**: the default shell, the terminal font, cursor, scrollback and copy on selection.
+- **Terminal**: the shell, font, cursor, scrollback and copy on selection.
+- **AI**: agent permissions and arguments ([AI Agents](AI-Agents#settings)).
 - **GitHub**: sign in to GitHub for Share Project, Sync Fork and Create Gist.
-- **Automation**: the MCP server for AI tools, the `git-manager cli` command line tool and the debug memory log.
+- **Automation**: the MCP server, the `nibtree cli` tool and the memory log.
 
 Every option is described in [Terminal, GitHub and Automation Settings](Settings-Terminal-and-Automation).
 

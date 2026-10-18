@@ -1,4 +1,4 @@
-<!-- Generated from docs/wiki in shibbirweb/git-manager. Do not edit it in the wiki: the next publish overwrites it. -->
+<!-- Generated from docs/wiki in shibbirweb/nibtree. Do not edit it in the wiki: the next publish overwrites it. -->
 
 The Log shows the history of the active repository as a graph, so you can see where branches split and join. Select a commit to read it; right-click it to copy, undo or reuse it.
 
@@ -38,7 +38,7 @@ The filter only searches loaded commits; **Load more** next to the count searche
 
 *The selected commit: message, author, date, hash, parents, changed files and the diff.*
 
-Selecting a commit opens its details under the list. Drag the bars between the list, the details and the diff to resize them.
+Selecting a commit opens its details under the list. Drag the bars between the list, the details and the diff to resize them, and the bar above the changed files to give the message more or less height.
 
 On the left:
 
@@ -46,7 +46,7 @@ On the left:
 - **Author** and **Date**, and the **Committer** when someone else committed it, for example after a rebase.
 - **Hash**, with a button to copy it.
 - **Parent** (or **Parents** for a merge). Click one to jump to it; one not loaded yet is greyed out.
-- **1 changed file** (or more), each with its status letter (**M** modified, **A** added, **D** deleted, **R** renamed, **C** copied, **T** type changed). Use Up and Down to step through them.
+- **1 changed file** (or more), each with its status letter (**M** modified, **A** added, **D** deleted, **R** renamed, **C** copied, **T** type changed). Use Up and Down to step through them. A merge lists only the files changed on both sides; see [Merge Commits](Merge-Commits).
 
 On the right is the read-only diff of the selected file, **Parent** against the commit. It works like the [Diffs](Diffs) view, with **Collapse unchanged** and [Blame](Blame) of the file at that commit.
 
@@ -80,7 +80,7 @@ The tab shows the short hash; hover it for the message. Opening the same commit 
 - **Interactively Rebase from Here...** opens the [Interactive Rebase](Interactive-Rebase) dialog for this commit and the ones after it, to reorder, squash, reword or drop them.
 - **Reset Current Branch to Here...** moves your current branch back (or forward) to this commit.
 
-Cherry-Pick, Revert and Interactive Rebase are disabled for merge commits (the menu says **merge commit**). Interactive Rebase also needs a branch and no other operation in progress. Everything except Copy is disabled while another operation runs. If Cherry-Pick or Revert stops on conflicts, Git Manager opens the Conflicts dialog; see [Resolving Conflicts](Resolving-Conflicts).
+Cherry-Pick, Revert and Interactive Rebase are disabled for merge commits (the menu says **merge commit**). Interactive Rebase also needs a branch and no other operation in progress. Everything except Copy is disabled while another operation runs. If Cherry-Pick or Revert stops on conflicts, Nibtree opens the Conflicts dialog; see [Resolving Conflicts](Resolving-Conflicts).
 
 ### Reset modes
 
@@ -88,7 +88,7 @@ Reset opens a dialog such as **Reset main to a9f492b** that asks how to treat th
 
 - **Soft**: move the branch only. Those changes stay staged.
 - **Mixed**: move the branch and reset the index (the staging area). The changes stay in your files, unstaged.
-- **Hard**: move the branch and throw away all changes in the index and your files. Git Manager asks once more (**Hard Reset**), because this cannot be undone.
+- **Hard**: move the branch and throw away all changes in the index and your files. Nibtree asks once more (**Hard Reset**), because this cannot be undone.
 - **Keep**: move the branch and update the files the move changes, but keep your uncommitted changes. For example, an uncommitted fix in `README.md` stays while the branch moves back. Git refuses if one of your changed files would be overwritten.
 
 **Git > Reset HEAD...** resets to any revision you type, with the same modes. The Reset HEAD dialog is described in [Git Dialogs](Git-Dialogs#reset-head). With a commit selected in the Log, **Git > Patch > Create Patch from Commit...** saves it as a patch file (see [Git Menu](Git-Menu)).

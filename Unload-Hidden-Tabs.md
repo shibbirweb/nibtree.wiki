@@ -1,4 +1,4 @@
-<!-- Generated from docs/wiki in shibbirweb/git-manager. Do not edit it in the wiki: the next publish overwrites it. -->
+<!-- Generated from docs/wiki in shibbirweb/nibtree. Do not edit it in the wiki: the next publish overwrites it. -->
 
 Every open file tab keeps an editor ready behind it, about 4 MB each. With many tabs open, most of them sit out of sight and still use that memory. **Unload hidden tabs** frees the editor of a tab you have not looked at for a while. The tab stays in the strip, and clicking it opens the file again where you left it.
 
@@ -19,7 +19,7 @@ What you lose is small, and only for unloaded tabs:
 - **Undo history**: Cmd+Z cannot go back past the moment the tab was unloaded. Your saved file is not touched.
 - Folded blocks, extra cursors and an open find bar start fresh.
 
-A Markdown file keeps its view (Editor, Editor and preview, or Preview only).
+A Markdown file keeps its view (Editor, Editor and preview, or Rich editor).
 
 ## How much it saves
 

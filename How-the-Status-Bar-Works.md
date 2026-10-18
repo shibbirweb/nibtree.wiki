@@ -1,16 +1,16 @@
-<!-- Generated from docs/wiki in shibbirweb/git-manager. Do not edit it in the wiki: the next publish overwrites it. -->
+<!-- Generated from docs/wiki in shibbirweb/nibtree. Do not edit it in the wiki: the next publish overwrites it. -->
 
 The status bar runs along the bottom of the window: on the left the active repository (which, with Auto, follows the open tab), on the right the open file's cursor and format, update news, the running operation, help links and memory use. The Help > Keyboard Shortcuts window is in [Menu Keys and Routing](Menu-Keys-and-Routing). For the user side, see [Status Bar and Help](Status-Bar-and-Help).
 
 ## Why we need it
 
-In a workspace with many repositories, it is easy to lose track of which repository and branch a file belongs to, and which one the sidebars act on. VS Code's status bar has a repository picker with an **Auto** entry that makes the active repository follow the active editor, and people expect the same.
+In a workspace with many repositories, it is easy to lose track of which repository and branch a file belongs to, and which one the sidebars act on. People expect a status bar with a repository picker and an **Auto** entry that makes the active repository follow the active editor.
 
 Memory is a feature of this app (see [Architecture](Architecture)), so we show it honestly, counted the way Activity Monitor counts it. And when something goes wrong, reporting it should take one click, with the version already filled in.
 
 ## How it works
 
-Everything is in `StatusBar.svelte`, which reads existing stores and one Tauri command.
+`StatusBar.svelte` lays out the UI library's `StatusBar` and `StatusItem`s from existing stores; the memory item and its popover are `MemoryStatus.svelte`, the one part that calls a Tauri command.
 
 ```mermaid
 flowchart LR
@@ -67,13 +67,13 @@ flowchart LR
     F -->|"screen is a repository<br/>and differs"| SA["repoStore.setActiveRepo"]
 ```
 
-`followOpenTab()` runs one `$effect`, set up by `Workspace.svelte`. While Auto is on and the screen shows a repository, it makes that repository active. It does not track the active repository itself, so picking one another way (the header menu, Set as Active Repository) holds until the tab changes. It waits while the merge tool or the Conflicts dialog is open, since `setActiveRepo` would close them.
+`followOpenTab()` runs one `$effect`, set up by `runWorkspace()` (`views/workspaceLife.svelte.ts`). While Auto is on and the screen shows a repository, it makes that repository active. It does not track the active repository itself, so picking one another way (the header menu, Set as Active Repository) holds until the tab changes. It waits while the merge tool or the Conflicts dialog is open, since `setActiveRepo` would close them.
 
 The left side reads the same answer: with Auto it describes the screen's repository (or says **No repository** for `outside`), without Auto it always describes `repoStore.repo`. Branch, ahead and behind, the changes count, conflicts and the operation come from `repoStore.statuses[contextRepo.root]`, with no extra git call. Clicking the branch opens the Branches popup for that repository. The branch name is capped at 200 px with an ellipsis, and its button may shrink, so a long name never pushes the other items out of the bar. Clicking changes opens the Changes tab for that repository (see [How the Changes Tab Works](How-the-Changes-Tab-Works)), and clicking conflicts opens that repository's Conflicts dialog. Spaces opens Settings on the Editor section (`settings.openDialog("editor")`).
 
 ### Sync
 
-After the branch comes VS Code's Synchronize Changes item. It is the same button as the Sync button of a repository row in Changes, so both use `rowSync`, `rowSyncBadge` and `rowSyncTooltip` from `views/changes/sync.ts` and run `syncFromRow` from `views/changes/repoActions.ts`:
+After the branch comes the Synchronize Changes item. It is the same button as the Sync button of a repository row in Changes, so both use `rowSync`, `rowSyncBadge` and `rowSyncTooltip` from `views/changes/sync.ts` and run `syncFromRow` from `views/changes/repoActions.ts`:
 
 ```mermaid
 flowchart TD
@@ -91,7 +91,7 @@ The file details come from `editorStatus` (`stores/editorStatus.svelte.ts`). The
 
 ### Memory
 
-The memory item calls `memory_usage` every 5 seconds while the window is visible and shows the total, as Activity Monitor counts it, with a breakdown popover. How the number is measured, the debug memory log and the live recorder are in [How memory is measured](How-Memory-Is-Measured).
+The memory item calls `memory_usage` every 5 seconds while the window is visible and shows the total, as Activity Monitor counts it, with a breakdown popover. It shows the `memory` icon and the size only; the word Memory is in its tooltip and `aria-label`, so it takes less room. How the number is measured, the debug memory log and the live recorder are in [How memory is measured](How-Memory-Is-Measured).
 
 ### Help links
 
@@ -101,7 +101,8 @@ The star button calls `updates.openRepository()`. The bug button opens a small m
 
 | File | What it does |
 | --- | --- |
-| `src/lib/views/StatusBar.svelte` | The bar: context repository, file details, update item, links, memory popover |
+| `src/lib/views/StatusBar.svelte` | The bar: context repository, file details, update item, links |
+| `src/lib/views/MemoryStatus.svelte` | The memory item, its popover and Clear Cache |
 | `src/lib/views/changes/sync.ts` | `rowSync`, the badge and tooltip of the Sync item (shared with Changes) |
 | `src/lib/views/repoSelection.ts` | `screenRepo` and `repoPickItems` (pure) |
 | `src/lib/views/repoSelection.svelte.ts` | `currentScreenRepo`, the Auto effect `followOpenTab` and `openRepoPicker` |
@@ -118,7 +119,7 @@ The star button calls `updates.openRepository()`. The bug button opens a small m
 
 **Reuse statuses, do not query.** The status of every repository is already in memory, so following the screen is only a `$derived`.
 
-**Auto by default, like VS Code.** Most people expect the sidebars to act on the file they are looking at. Pinning one repository stays one click away, and the choice is remembered in `state.json` because it is a habit, not a preference to edit by hand.
+**Auto by default.** Most people expect the sidebars to act on the file they are looking at. Pinning one repository stays one click away, and the choice is remembered in `state.json` because it is a habit, not a preference to edit by hand.
 
 **Pre-fill, do not collect.** The bug link carries the version and OS in the URL, and the user sees and sends the form themselves. The app gathers no other data.
 
@@ -138,7 +139,7 @@ The status bar and Help bugs and their fixes are in [Status Bar Bugs We Fixed](S
 
 ## Keeping this page in sync
 
-- Update this page when `StatusBar.svelte`, `repoSelection.ts` or the issue link helpers change.
+- Update this page when `StatusBar.svelte`, `MemoryStatus.svelte`, `repoSelection.ts` or the issue link helpers change.
 - Update [Status Bar and Help](Status-Bar-and-Help) for new items or clicks.
 - Retake `status-bar.png`, `help-menu.png` and `settings-about.png` when they change (the shortcuts window shot, `menus-shortcuts-window.png`, belongs to [Menus](Menus)).
 - Record bug fixes in [Status Bar Bugs We Fixed](Status-Bar-Bugs-We-Fixed).

@@ -1,10 +1,10 @@
-<!-- Generated from docs/wiki in shibbirweb/git-manager. Do not edit it in the wiki: the next publish overwrites it. -->
+<!-- Generated from docs/wiki in shibbirweb/nibtree. Do not edit it in the wiki: the next publish overwrites it. -->
 
 Split terminals, find, clickable file paths, dropped files, rename, the visual bell and the optional xterm addons. The shell, the PTY and the views are in [How the terminal works](How-the-Terminal-Works); the user side is in [Terminal Features](Terminal-Features).
 
 ## Why we need it
 
-People coming from VS Code expect to split a terminal, search its output with Cmd+F and Cmd+click `src/app.ts:12:5` in a compiler error. Memory is a feature in Git Manager, so every optional part has a switch, loads only when it is on, and frees its memory when it is turned off or the terminal closes.
+People expect to split a terminal, search its output with Cmd+F and Cmd+click `src/app.ts:12:5` in a compiler error. Memory is a feature in Nibtree, so every optional part has a switch, loads only when it is on, and frees its memory when it is turned off or the terminal closes.
 
 ## How it works
 
@@ -26,11 +26,11 @@ flowchart LR
 - **Unicode 11** (`@xterm/addon-unicode11`): registers its width table once per terminal and switches `term.unicode.activeVersion` between `"11"` and `"6"`. xterm cannot unregister a version, so off keeps the small table until the terminal closes.
 - **Search** (`@xterm/addon-search`): waits until the find bar first opens; turning Find off closes the bar and disposes the addon with its highlights.
 
-Unicode versions and search decorations are xterm's proposed API, so the terminal is created with `allowProposedApi: true`, as VS Code does. Option as Meta and smooth scrolling are plain options (`macOptionIsMeta`, `smoothScrollDuration`) written by `applyChangedOptions`.
+Unicode versions and search decorations are xterm's proposed API, so the terminal is created with `allowProposedApi: true`. Option as Meta and smooth scrolling are plain options (`macOptionIsMeta`, `smoothScrollDuration`) written by `applyChangedOptions`.
 
 ### Find
 
-`TerminalFindBar.svelte` sits over the terminal's top right corner; `TerminalView` keeps the query, the toggles and the results. `find.ts` maps the toggles to xterm's names, builds the highlight colors from the `--warning` and `--term-background` tokens (the addon needs opaque `#rrggbb`), counts ("3 of 12", "1000+") and decides the keys. Typing calls `findPrevious` with `incremental`, so the first match is the newest output, and Enter keeps going up, like VS Code's terminal. `keys.ts` returns `"find"` for Cmd+F (Ctrl+Shift+F elsewhere) only while the setting is on, so with it off the key is left alone.
+`TerminalFindBar.svelte` (the library's `FloatingFindBar`) sits over the terminal's top right corner; `TerminalFind` (`terminalFind.svelte.ts`) keeps the query, the toggles and the results. `find.ts` maps the toggles to xterm's names, builds the highlight colors from the `--warning` and `--term-background` tokens (the addon needs opaque `#rrggbb`), counts ("3 of 12", "1000+") and decides the keys. Typing calls `findPrevious` with `incremental`, so the first match is the newest output, and Enter keeps going up. `keys.ts` returns `"find"` for Cmd+F (Ctrl+Shift+F elsewhere) only while the setting is on, so with it off the key is left alone.
 
 ### Clickable file paths
 
@@ -53,17 +53,17 @@ sequenceDiagram
 
 xterm asks the link provider only for the line under the pointer, so there is no scanning of the whole buffer. `findPathCandidates` finds `path`, `path:line`, `path:line:col` and `path(line,col)`, skips URLs (the web links addon has them) and adds git's `a/` and `b/` paths without the prefix. Relative paths resolve against the folder the shell last reported with OSC 7 (`parseOsc7`), else the start folder. Only paths inside an open workspace folder are checked, with `real_files` in `file_ops.rs` (canonical path inside a root, not in `.git`, a regular file, at most 64 per call, never an error). Its real path answer keeps other letter case to one tab ([Windows paths](Windows-Support#paths)). The cache keeps answers only for what is on screen: `onScroll` clears it. `lineCells` maps string offsets to cells, because wide characters take two cells.
 
-Each link starts without an underline. Hovering adds key listeners, and Cmd (Ctrl) down or up flips `decorations.underline` and `pointerCursor`, which xterm tracks, so the underline shows only with the modifier, like VS Code. Activating calls `navigation.openFileAt`.
+Each link starts without an underline. Hovering adds key listeners, and Cmd (Ctrl) down or up flips `decorations.underline` and `pointerCursor`, which xterm tracks, so the underline shows only with the modifier. Activating calls `navigation.openFileAt`.
 
 ### Split terminals
 
 Every `TerminalEntry` has a `group`. Panel terminals with the same group form a split; a new split goes right after its source in the list, so a group's members stay together. `splitPanes.ts` holds the rules: `terminalGroups`, `groupMembers`, `normalizeSizes`, `sizesAfterSplit` (halves the source pane), `sizesAfterClose` (the neighbor takes the room) and `resizePanes` (a divider moves width between two panes, never below `MIN_PANE_WIDTH`). Sizes are fractions, kept per group for the session in `groupSizes`.
 
-`TerminalPanel.svelte` renders one pane per member of the active terminal's group and registers it with `setPaneSlot`; `slotFor` sends a panel terminal to its pane, or to the view area while its group is hidden. `TerminalFrame` hides frames that are not shown, so an empty frame never covers a pane. Focus follows click: `focusin` on a view calls `focusPane`, which makes it the active terminal without stealing focus. `panelAfterLeave` hands over to a pane of the same group first.
+`TerminalPanel.svelte` draws the active terminal's group with the UI library's `PaneRow`, whose handles resize the split, and registers each pane's `ElementHost` with `setPaneSlot`; `slotFor` sends a panel terminal to its pane, or to the view area while its group is hidden. `TerminalFrame` hides frames that are not shown, so an empty frame never covers a pane. Focus follows click: `focusin` on a view calls `focusPane`, which makes it the active terminal without stealing focus. `panelAfterLeave` hands over to a pane of the same group first.
 
 ### Drops, rename and bell
 
-`TerminalHost` listens to `onDragDropEvent` only while a terminal exists and the setting is on. It finds the view under the point (`terminalKeyAt` reads `data-terminal-key`) and sends it a custom event; the view types `dropText` (POSIX single quotes, double quotes on Windows) with `paste`. The Files panel skips points over a terminal, so one drop is never handled twice. Rename in place sets the same session-only name as **Rename...**. `onBell` flashes a visible terminal or sets `bell` on the entry, shown as a dot until the terminal shows.
+`TerminalHost` listens to `onDragDropEvent` only while a terminal exists and the setting is on. It finds the view under the point (`terminalKeyAt` reads the screen's id, `terminalScreenId`) and sends it a custom event; the view types `dropText` (POSIX single quotes, double quotes on Windows) with `paste`. The Files panel skips points over a terminal, so one drop is never handled twice. Rename in place sets the same session-only name as **Rename...**. `onBell` flashes a visible terminal or sets `bell` on the entry, shown as a dot until the terminal shows.
 
 ## Where the code lives
 
@@ -74,7 +74,7 @@ Every `TerminalEntry` has a `group`. Panel terminals with the same group form a 
 | `src/lib/terminal/fileLinks.ts` | Candidates, resolving, OSC 7, cells, `FileExistenceCache` |
 | `src/lib/terminal/splitPanes.ts` | Groups and pane sizes |
 | `src/lib/terminal/dropPaths.ts` | Quoting and the drop events |
-| `src/lib/terminal/TerminalView.svelte`, `TerminalPanel.svelte`, `TerminalHost.svelte` | The glue |
+| `src/lib/terminal/TerminalView.svelte`, `terminalActions.ts`, `terminalLinks.ts`, `TerminalPanel.svelte`, `TerminalHost.svelte` | The glue: keys, clipboard, menu, file links |
 | `src-tauri/src/file_ops.rs` (`real_files`, `existing_files`), `commands/file_ops.rs` (`real_files`) | The existence check and real path |
 
 ## Design decisions
@@ -83,9 +83,9 @@ Every `TerminalEntry` has a `group`. Panel terminals with the same group form a 
 
 **One backend call per hovered line**, not a watcher or a file list: hovering is rare and cheap, and the answers go on scroll.
 
-**Splits in groups, not a tree.** VS Code splits side by side in a row, which covers the common case; a row per group keeps the rules small and testable.
+**Splits in groups, not a tree.** Splitting side by side in a row covers the common case; a row per group keeps the rules small and testable.
 
-**Enter goes up in find**, like VS Code's terminal, since the newest output is at the bottom.
+**Enter goes up in find**, since the newest output is at the bottom.
 
 ## Tests
 

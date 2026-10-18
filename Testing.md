@@ -1,6 +1,6 @@
-<!-- Generated from docs/wiki in shibbirweb/git-manager. Do not edit it in the wiki: the next publish overwrites it. -->
+<!-- Generated from docs/wiki in shibbirweb/nibtree. Do not edit it in the wiki: the next publish overwrites it. -->
 
-Git Manager changes people's repositories, so its tests use real git, not mocks. This page explains the two test suites, the helpers behind them, and what you must run before a change counts as done. The full list of test files is on [Test Suites](Test-Suites).
+Nibtree changes people's repositories, so its tests use real git, not mocks. This page explains the two test suites, the helpers behind them, and what you must run before a change counts as done. The full list of test files is on [Test Suites](Test-Suites).
 
 ```mermaid
 flowchart TB
@@ -55,7 +55,7 @@ The git processes come from `cli::command`, the same builder the app uses. The t
 ### Nothing talks to the outside world
 
 - **GitHub.** The network, the keychain and the `gh` CLI sit behind traits in `src-tauri/src/github/`, so `github/tests.rs` runs every path against fakes. The one real-transport test uses a local listener.
-- **MCP.** `mcp/tests.rs` starts the real server on an ephemeral port on `127.0.0.1` and calls it over HTTP, also through the `git-manager cli` client, against temporary repositories.
+- **MCP.** `mcp/tests.rs` starts the real server on an ephemeral port on `127.0.0.1` and calls it over HTTP, also through the `nibtree cli` client, against temporary repositories.
 - **Terminals.** `terminal.rs` starts real shells in pseudo terminals and checks that closing hangs up and then kills them.
 
 ### The demo script is tested too
@@ -74,7 +74,7 @@ It skips itself when git is not installed. The random generator is seeded, so a 
 
 ## Vitest suites
 
-Run them with `bun run test`, one file with `bun run test src/lib/stores/tabs.test.ts`, or `bun run test:watch` to rerun on every save. Vitest picks up `src/**/*.test.ts` and `scripts/**/*.test.ts` (see `vite.config.js`). Vitest blanks CSS by default, but `vite.config.js` keeps `src/app.css`, so the theme tests can read its real tokens (`?raw`) and check the contrast of every color theme.
+Run them with `bun run test`, one file with `bun run test src/lib/stores/tabs.test.ts`, or `bun run test:watch` to rerun on every save. Vitest picks up `src/**/*.test.ts` and `scripts/**/*.test.ts` (see `vite.config.js`). Vitest blanks CSS by default, but `vite.config.js` keeps the UI library's `styles/colors.css`, so the theme tests can read its real tokens (`?raw`) and check the contrast of every color theme.
 
 The suites test pure modules only: the merge model, editor helpers, stores, the menu definition, terminal and search models, the Markdown renderer, themes, MCP tool definitions and the view models of every dialog. Each folder's files are listed on [Test Suites](Test-Suites).
 

@@ -1,4 +1,4 @@
-<!-- Generated from docs/wiki in shibbirweb/git-manager. Do not edit it in the wiki: the next publish overwrites it. -->
+<!-- Generated from docs/wiki in shibbirweb/nibtree. Do not edit it in the wiki: the next publish overwrites it. -->
 
 The bugs found in [the update check](How-Updates-Work) and in opening links in the browser, what caused each, and why we fixed it the way we did. The user side is in [Updates](Updates).
 

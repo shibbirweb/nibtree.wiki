@@ -1,4 +1,4 @@
-<!-- Generated from docs/wiki in shibbirweb/git-manager. Do not edit it in the wiki: the next publish overwrites it. -->
+<!-- Generated from docs/wiki in shibbirweb/nibtree. Do not edit it in the wiki: the next publish overwrites it. -->
 
 Some Git menu items only open a web page: **Open Repository in Browser** for any host, and the GitHub submenu's **Open on GitHub**, **Create Pull Request**, **View Pull Requests** and **Copy GitHub Link**. None of them calls an API or needs a sign-in. They read the remote URLs that `repoStore.remotes` already holds and build the address. The menu itself is in [How the Git Menu Works](How-the-Git-Menu-Works); the user side is in [Git Menu](Git-Menu).
 

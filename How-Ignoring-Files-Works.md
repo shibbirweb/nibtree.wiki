@@ -1,10 +1,10 @@
-<!-- Generated from docs/wiki in shibbirweb/git-manager. Do not edit it in the wiki: the next publish overwrites it. -->
+<!-- Generated from docs/wiki in shibbirweb/nibtree. Do not edit it in the wiki: the next publish overwrites it. -->
 
 **Add to .gitignore** in the Files panel and the Changes list writes an ignore pattern for a file, its folder or its extension, to the shared `.gitignore` or to the local `.git/info/exclude`, and offers to stop tracking files the pattern now matches. **Edit .gitignore** opens the file. The user side is in [Ignoring Files](Ignoring-Files).
 
 ## Why we need it
 
-Writing a correct pattern by hand is easy to get wrong: a pattern without a leading `/` matches at every depth, and characters like `*`, `[` or a leading `#` change its meaning. People also expect an ignored file to disappear from Changes, but git keeps tracking a file that is already committed. JetBrains IDEs solve both from a right-click; this is the same.
+Writing a correct pattern by hand is easy to get wrong: a pattern without a leading `/` matches at every depth, and characters like `*`, `[` or a leading `#` change its meaning. People also expect an ignored file to disappear from Changes, but git keeps tracking a file that is already committed. Both are solved from a right-click; this is the same.
 
 ## How it works
 
@@ -51,7 +51,7 @@ A pattern does not untrack anything. `tracked_matches` opens a fresh repository 
 | `src/lib/ignore/gitignore.ts` | Pure escaping and pattern choices, `KIND_HINTS` |
 | `src/lib/ignore/ignoreActions.ts` | `ignoreMenu`, `addToIgnore`, `offerUntrack`, `editIgnoreFile` |
 | `src-tauri/src/commands/ignore.rs` | `add_to_ignore`, `ensure_ignore_file`, `untrack_files`, `append_patterns` |
-| `src/lib/views/files/FileExplorer.svelte` | Adds the submenu to file and folder menus (not for deleted rows) |
+| `src/lib/views/files/explorerMenu.ts` | Adds the submenu to file and folder menus (not for deleted rows) |
 | `src/lib/views/changes/RepoSection.svelte` | Adds it to Changes and Staged rows (not to conflicts) |
 
 ## Design decisions

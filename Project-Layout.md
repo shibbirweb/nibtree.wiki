@@ -1,4 +1,4 @@
-<!-- Generated from docs/wiki in shibbirweb/git-manager. Do not edit it in the wiki: the next publish overwrites it. -->
+<!-- Generated from docs/wiki in shibbirweb/nibtree. Do not edit it in the wiki: the next publish overwrites it. -->
 
 This is a map of the repository. It lists the folders and files you will touch most, with one line each. Build output (`node_modules`, `build`, `.svelte-kit`, `src-tauri/target`, `src-tauri/gen`) is left out, and it is never committed.
 
@@ -9,6 +9,7 @@ This is a map of the repository. It lists the folders and files you will touch m
 ├── src/                    Svelte 5 + TypeScript UI
 ├── src-tauri/              Rust backend (Tauri 2)
 ├── scripts/                demo repositories, version and wiki tools
+├── ui/                     the UI library (ui/web) and the design tokens for every platform (ui/design-tokens)
 ├── docs/wiki/              source of the GitHub wiki (this page lives here)
 ├── static/                 files served as they are (favicon.png, file-icons/ sets)
 ├── .github/                workflows, issue forms, pull request template
@@ -28,7 +29,6 @@ This is a map of the repository. It lists the folders and files you will touch m
 
 ```text
 src/
-├── app.css                 CSS tokens for the Git Manager light and dark themes, global styles
 ├── app.html                the HTML shell
 ├── hooks.client.ts         starts the dev IPC bridge in dev builds only
 ├── routes/                 +layout.ts (ssr = false), +layout.svelte, +page.svelte
@@ -36,6 +36,7 @@ src/
     ├── App.svelte          the shell: Welcome, Workspace or the mergetool window
     ├── api.ts              one typed wrapper per Tauri command, plus event listeners
     ├── types.ts            TypeScript mirrors of the Rust DTOs (camelCase)
+    ├── ai/                 the AI panel: projects, worktrees, agent tabs and their status
     ├── stores/             app state: repo, settings, tabs, navigation, paths
     │   ├── pseudoTabs.ts   tabs that are not files: commits, Git views, branches, terminals
     │   ├── commitTabs.ts, gitTabs.ts, branchTabs.ts   pseudo tab paths for each kind
@@ -58,7 +59,7 @@ src/
     ├── scripts/            Scripts tool window and Node version matching
     ├── search/             Search Everywhere popup: files, classes, symbols, text, Replace in Files
     ├── markdown/           Markdown preview, sanitizing, mermaid, rich editor (lazy)
-    ├── themes/             color themes: index, lazy catalog, apply, watch, contrast math
+    ├── themes/             applying and watching color themes (the themes are in the UI library)
     ├── console/            Git Console list (lazy, only while its setting is on)
     ├── shelf/              Shelf panel, Shelve dialog, shelved diff tab
     ├── ignore/             Add to .gitignore patterns and submenu
@@ -81,7 +82,7 @@ Pure logic lives in plain `.ts` files next to the component that uses it, with a
 src-tauri/
 ├── Cargo.toml              the version (source of truth), dependencies, release profile, workspace
 ├── Cargo.lock              locked Rust dependencies (always committed)
-├── cli/                    git-manager-cli: the command line tool, and Windows' console program
+├── cli/                    nibtree-cli: the command line tool, and Windows' console program
 ├── tauri.conf.json         window, CSP, bundle settings (no version of its own)
 ├── tauri.windows.conf.json the Windows installer (NSIS)
 ├── tauri.windows-release.conf.json   adds the console program to Windows release builds
@@ -90,14 +91,14 @@ src-tauri/
 ├── .gitignore              keeps target/ and gen/schemas out of git
 ├── icons/                  app icons
 └── src/
-    ├── main.rs             calls git_manager_lib::run()
-    ├── lib.rs              plugins, AppState, the registered commands, `git-manager cli`
+    ├── main.rs             calls nibtree_lib::run()
+    ├── lib.rs              plugins, AppState, the registered commands, `nibtree cli`
     ├── state.rs            AppState and LaunchMode (app or mergetool)
     ├── error.rs            AppError, serialized as { kind, message }
     ├── commands/           Tauri commands by area: workspace, repo, status, merge, branch,
     │                       branch_actions, integrate, rebase, remote, patch, tag, history, stash,
     │                       shelf, ignore, worktree, submodule, lfs, files, search, scripts,
-    │                       terminal, console, mcp, config
+    │                       terminal, console, mcp, config, ai
     │   ├── mod.rs          blocking(), OpOutcome, safe_join(), with_paths(), reject_option()
     │   ├── commit_options.rs   sign-off, author, GPG and skip hooks as git commit arguments
     │   ├── rebase_merges.rs    interactive rebase todo that keeps merge commits
@@ -127,14 +128,15 @@ src-tauri/
     ├── shelf/              shelved changes as patches in the git folder
     ├── github/             GitHub account, REST client, keychain, gh CLI
     ├── mcp/                MCP server, its tools and the UI bridge (mcp::cli is the cli/ crate)
-    ├── memory_log.rs       debug memory log in ~/.gitmanager/logs
+    ├── memory_log.rs       debug memory log in ~/.nibtree/logs
     ├── images.rs           local images for the Markdown preview as data URLs
     ├── media.rs            image and PDF types and size limits for the previews
     ├── preview_scheme.rs   the gmpreview URL scheme that streams previews to the web view
     ├── watcher.rs          debounced file watching, repo-changed and workspace-changed
-    ├── config.rs           ~/.gitmanager/settings.json and state.json, atomic writes
-    ├── workspace_file.rs   .gitmanager-workspace and .code-workspace files
+    ├── config.rs           ~/.nibtree/settings.json and state.json, atomic writes
+    ├── workspace_file.rs   .nibtree-workspace and .code-workspace files
     ├── memory.rs           memory readout for the status bar (macOS)
+    ├── terminal_memory.rs  each terminal's memory: its shell and what it started
     └── test_support.rs     temporary repositories with an isolated git config
 ```
 
@@ -156,6 +158,22 @@ scripts/
 ```
 
 The shell scripts refuse a folder that is not empty. `version.ts` is explained in [Versioning and Changelog](Versioning-and-Changelog), the wiki and screenshot scripts in [Docs and Screenshots](Docs-and-Screenshots).
+
+## UI library: `ui/`
+
+```text
+ui/
+├── web/                    the Svelte component library: `bun run ui` shows it at http://localhost:1430
+│   ├── src/lib/components/ one component per file; no class or style props
+│   ├── src/lib/logic/      pure, tested logic (keys, trees, virtual rows, menus, resizing)
+│   ├── src/lib/docs/       one doc per component: the showcase and the AI pages come from it
+│   ├── src/showcase/       the local site: stories, props, code tabs, colors and sizes
+│   └── COMPONENTS.md       the generated index for AI agents (docs/components/<Name>.md per component)
+└── design-tokens/          colors.json, tokens.json, components*.json and the generators
+    └── generated/          Swift (macos), XAML (windows), GTK CSS (linux) and web colors
+```
+
+See [UI Library](UI-Library).
 
 ## Docs: `docs/wiki/`
 
@@ -228,4 +246,4 @@ These appear after an install or a build and are never committed. You can delete
 - **A new menu item?** In `src/lib/menu/menuSpec.ts`, with its action in `menuActions.ts`. See [How the Menus Work](How-the-Menus-Work).
 - **A new setting?** In `src/lib/stores/settings.svelte.ts`, validated on load by `parsePreferences` in `settingsData.ts`. See [How Settings Work](How-Settings-Work).
 - **Tricky logic for a component?** In a pure `.ts` file beside it, with a test. See [Testing](Testing).
-- **A new color?** As a token in `src/app.css` (light and dark) and in `src/lib/themes/tokens.ts`, with a derived value for the other themes in `themes/catalog.ts`. See [How Color Themes Work](How-Color-Themes-Work).
+- **A new color?** As a token in `ui/design-tokens/colors.json` (light and dark; `bun run ui:tokens` writes `colors.css`) and in the UI library's `themes/colorTokens.ts`, with a derived value for the other themes in `themes/derive.ts`. See [How Color Themes Work](How-Color-Themes-Work).

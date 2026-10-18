@@ -1,4 +1,4 @@
-<!-- Generated from docs/wiki in shibbirweb/git-manager. Do not edit it in the wiki: the next publish overwrites it. -->
+<!-- Generated from docs/wiki in shibbirweb/nibtree. Do not edit it in the wiki: the next publish overwrites it. -->
 
 This wiki lives in `docs/wiki/` and a workflow publishes it to the GitHub wiki. Docs sit next to the code, so a change and its docs are reviewed together. This page explains the checks and screenshots, then gives recipes.
 
@@ -49,14 +49,14 @@ flowchart LR
 
 ## How screenshots are taken
 
-Screenshots show the real app, because a mocked backend drifts from the truth. So `scripts/screenshots.ts` drives a WebKit page (Playwright) that talks to the real Rust backend of a running `bun tauri dev`, through the dev-only IPC bridge explained in [Architecture](Architecture). The bridge relays commands, Channel messages (terminal output, search progress) and a few backend events, so terminal, Run tab and search shots show real output.
+Screenshots show the real app, since a mocked backend drifts: `scripts/screenshots.ts` drives a WebKit page (Playwright) that talks to a running `bun tauri dev` through the dev-only IPC bridge ([Architecture](Architecture)). The bridge relays commands, Channel messages and a few backend events, so terminal and search shots show real output.
 
 What the script does, and why:
 
-- **It rebuilds the demo on every run.** It deletes `/tmp/gitmanager-docs` and runs `scripts/make-docs-demo.sh` there (repositories with history, a merge in progress, a submodule, Git LFS images and a plain folder). Dates are relative to today, so blame always reads "2 days ago" and paths never change.
-- **It keeps your own setup out.** The page answers some commands itself: settings, state (`update_config` too) and kept unsaved text live in memory, the launch mode points at the demo, and folder pickers return a fixed answer. Dialog, opener and window calls never reach the app, and GitHub's API gets canned releases.
+- **It rebuilds the demo on every run** in `/tmp/nibtree-docs` with `scripts/make-docs-demo.sh` (history, a merge in progress, a submodule, Git LFS images, a plain folder). Dates are relative to today, so blame always reads "2 days ago".
+- **It keeps your own setup out.** The page answers some commands itself: settings, state and unsaved text live in memory, the launch mode points at the demo, folder pickers return a fixed answer. Dialog, opener and window calls never reach the app; GitHub gets canned releases.
 - **It refuses anything outside the demo.** Any other command with an absolute path argument outside the demo folder fails with a "blocked" error, so a shot can never touch a real repository.
-- **It retries once,** since a dev server reload can break one attempt. Any failure makes the script exit with an error.
+- **It retries once,** since a dev server reload can break one attempt.
 
 You need, once, `bunx --bun playwright install webkit`.
 
@@ -123,6 +123,10 @@ Running the Wiki workflow by hand publishes to the live wiki for everyone, so do
 
 **Shots opened the welcome screen and patched your state.json.** The page relayed `window_startup` (the app window's folders, refused) and `update_config` to the app. It now answers both itself.
 
+**Mermaid shots timed out.** The mermaid frame started the bridge too and failed; now only the top window does.
+
+**Terminal shots timed out.** GPU drawing leaves xterm's text rows empty, so terminal scenarios turn `terminalGpuAcceleration` off; the DOM renderer looks the same.
+
 ## Writing style
 
 - Simple, friendly English and short sentences. Explain the why, and explain git terms on first use.
@@ -130,6 +134,6 @@ Running the Wiki workflow by hand publishes to the live wiki for everyone, so do
 - Relative links only, like `Architecture.md` or `../usage/Getting-Started.md`.
 - Diagrams in `mermaid` blocks: flowchart, sequenceDiagram, stateDiagram-v2, classDiagram or gitGraph. Quote labels with punctuation.
 - Never the em-dash character. Use a colon, a comma or a hyphen.
-- Never point the bridge at a real repository or at your own `~/.gitmanager`.
+- Never point the bridge at a real repository or at your own `~/.nibtree`.
 
 The pull request template repeats the docs checklist. See [Contributing](Contributing).

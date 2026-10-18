@@ -1,6 +1,6 @@
-<!-- Generated from docs/wiki in shibbirweb/git-manager. Do not edit it in the wiki: the next publish overwrites it. -->
+<!-- Generated from docs/wiki in shibbirweb/nibtree. Do not edit it in the wiki: the next publish overwrites it. -->
 
-The Branches popup is the quick way to work with the branches of one repository, as in JetBrains IDEs. Pick a branch, and a submenu shows everything you can do with it: check it out, compare it, merge it, update or push it, and more.
+The Branches popup is the quick way to work with the branches of one repository. Pick a branch, and a submenu shows everything you can do with it: check it out, compare it, merge it, update or push it, and more.
 
 ## Open it
 

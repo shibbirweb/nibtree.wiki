@@ -1,10 +1,10 @@
-<!-- Generated from docs/wiki in shibbirweb/git-manager. Do not edit it in the wiki: the next publish overwrites it. -->
+<!-- Generated from docs/wiki in shibbirweb/nibtree. Do not edit it in the wiki: the next publish overwrites it. -->
 
-This chapter explains how the path above the code became a JetBrains-style Navigation Bar: crumbs with a popup per folder, keyboard moves through them, and a search in each list. The user side is in [Navigation Bar](Navigation-Bar).
+This chapter explains how the path above the code became a Navigation Bar: crumbs with a popup per folder, keyboard moves through them, and a search in each list. The user side is in [Navigation Bar](Navigation-Bar).
 
 ## Why we need it
 
-The path bar used to show the crumbs as plain text, so opening a neighbor file meant the mouse and the Files panel. JetBrains users move around a project with Cmd+Up and the arrow keys, and the user asked for the same.
+The path bar used to show the crumbs as plain text, so opening a neighbor file meant the mouse and the Files panel. People move around a project with Cmd+Up and the arrow keys, and the user asked for the same.
 
 ## How it works
 
@@ -23,7 +23,7 @@ flowchart TD
 
 ### The crumbs
 
-`NavigationBar.svelte` draws the crumbs from `crumbsFor` in `navBarModel.ts`: a workspace crumb when there are several folders, the workspace folder, each folder down the path, and the file. The farthest crumb gets the largest `flex-shrink`, so the file name stays readable longest.
+`NavigationBar.svelte` draws the crumbs (the library's `Breadcrumbs`) from `crumbsFor` in `navBarModel.ts`: a workspace crumb when there are several folders, the workspace folder, each folder down the path, and the file. The farthest crumb gets the largest `flex-shrink`, so the file name stays readable longest.
 
 ### Who answers the jump
 
@@ -38,10 +38,10 @@ The `fileToolbar` setting (**Settings > Appearance > File toolbar**: `"top"`, `"
 | Placement | Bars mounted | Cmd+Up goes to |
 | --- | --- | --- |
 | Top | `FileView`'s path bar, the welcome screen's strip (`EmptyMain.svelte`) | The claimed one; on the Log or a diff, the floating bar |
-| Bottom | The same as Top, but `FileView`'s whole `.file-bar` moves under the code (`bar-bottom` sets CSS `order: 1`), and the welcome screen's strip to its foot | The claimed one; on the Log or a diff, the floating bar |
+| Bottom | The same as Top, but `FileView` draws its whole bar (`FileBar.svelte`) under the code, and the welcome screen's strip goes to its foot | The claimed one; on the Log or a diff, the floating bar |
 | Hidden, or the Breadcrumbs switch off | None | The floating bar |
 
-The floating bar points at `navTarget()`: the file on screen in the focused group, else the active repository. `floatingAnchor()` puts it at the top left of `.editor-group.focused`, as JetBrains does with a hidden bar. `place()` opens a popup upward when there is under 200 px below the crumb, as in a bar under the code.
+The floating bar points at `navTarget()`: the file on screen in the focused group, else the active repository. `floatingAnchor()` puts it at the top left of `.editor-group.focused` when the bar is hidden. `place()` opens a popup upward when there is under 200 px below the crumb, as in a bar under the code.
 
 ### The trail
 
@@ -60,11 +60,11 @@ Each open reads the folder with `api.listDirectories`, as the Files panel does, 
 
 `navRows` filters with `fuzzyMatch` from the Command Palette: letters in order, best score first, ties in listing order, and `highlight` marks the matched letters. With no match, the list offers **Search everywhere for "..."**, which closes the bar and calls `fileSearch.open("files", query)`.
 
-The popup is moved to `<body>` with the `portal` action: the path bar is a CSS size container, which is the containing block of fixed elements inside it, so the bar's `overflow: hidden` would clip the popup.
+The list is the library's `CrumbPopup`, anchored to its crumb: it moves to `<body>` (the bar clips) and opens under the crumb, or above it near the bottom (`crumbPlace`).
 
 ### The key
 
-`edit.navigationBar` is an Edit menu item with `Cmd+Up` on macOS and `Alt+Home` elsewhere, and a window command (`WINDOW_COMMANDS`), so it also works from the Files panel and the macOS terminal. Three details make it behave like JetBrains:
+`edit.navigationBar` is an Edit menu item with `Cmd+Up` on macOS and `Alt+Home` elsewhere, and a window command (`WINDOW_COMMANDS`), so it also works from the Files panel and the macOS terminal. Three details make it behave:
 
 - **In the editor**, CodeMirror binds Cmd+Up to "start of file" and handles it first. `IN_EDITOR` in `commands/editorKeyPlan.ts` puts the command's key (default or custom) in front of the editor keymap, unless an editor command was moved onto that key.
 - **In a text field**, `textFieldKeeps` in `workspaceShortcuts.ts` leaves the key alone, so the commit message box keeps moving its caret. xterm's hidden text area does not count as a text field.
@@ -76,13 +76,13 @@ The popup is moved to `<body>` with the `portal` action: the path bar is a CSS s
 | --- | --- |
 | `src/lib/navBar/navBarModel.ts` | Crumbs, the trail rules, popup items and filtering |
 | `src/lib/navBar/navBarStore.svelte.ts` | Which bar answers the jump, the floating bar, focus restore |
-| `src/lib/navBar/NavigationBar.svelte` | The crumbs, the popup and its keys |
-| `src/lib/views/files/FileView.svelte` | Mounts the bar in the path bar (Top) or under the code (Bottom) and claims it for the tab on screen |
+| `src/lib/navBar/NavigationBar.svelte`, `navBarView.ts`, `navListing.svelte.ts` | The crumbs, the list, its keys and its loading |
+| `src/lib/views/files/FileBar.svelte`, `FileView.svelte` | Mounts the bar in the path bar, at the Top or under the code (Bottom), and claims it for the tab on screen |
 | `src/lib/navBar/navTarget.svelte.ts` | What the floating bar points at |
 | `src/lib/views/EmptyMain.svelte` | The bar on top or at the foot of the welcome screen, and its **Navigation Bar** button |
-| `src/lib/stores/settingsData.ts`, `views/SettingsDialog.svelte` | The `fileToolbar` setting and its Settings row |
-| `src/lib/views/Workspace.svelte` | The floating bar, and the text field check for the key |
-| `src/lib/ui/portal.ts` | Moves the popup to `<body>` |
+| `src/lib/stores/settingsData.ts`, `views/settings/AppearanceSettings.svelte` | The `fileToolbar` setting and its Settings row |
+| `src/lib/views/Workspace.svelte`, `workspaceLife.svelte.ts` | The floating bar, and the text field check for the key |
+| `ui/web/src/lib/components/CrumbPopup.svelte`, `logic/crumbs.ts` | The list, placed next to its crumb |
 | `src/lib/menu/menuSpec.ts`, `menuState.ts`, `menuActions.ts` | Edit > Jump to Navigation Bar |
 | `src/lib/views/workspaceShortcuts.ts`, `workspaceActions.ts` | The window key, `textFieldKeeps`, the open guard |
 | `src/lib/commands/editorKeyPlan.ts` | The key inside editors |
@@ -90,15 +90,15 @@ The popup is moved to `<body>` with the `portal` action: the path bar is a CSS s
 
 ## Design decisions
 
-**Lists open right away.** In JetBrains, Cmd+Up selects the last crumb and Down opens its list. Here the jump opens the file's folder at once, so typing a name works with one key less.
+**Lists open right away.** Cmd+Up selects the last crumb and Down opens its list. Here the jump opens the file's folder at once, so typing a name works with one key less.
 
 **A file crumb lists its folder**, with the file selected: a file has no contents of its own.
 
-**Three placements, like JetBrains.** JetBrains editors offer breadcrumbs at the top, at the bottom, or hidden. Bottom moves the whole bar, so the file's tools stay next to its path. A hidden bar still answers the key, so the keyboard flow never depends on the layout.
+**Three placements.** Breadcrumbs can sit at the top, at the bottom, or hidden. Bottom moves the whole bar, so the file's tools stay next to its path. A hidden bar still answers the key, so the keyboard flow never depends on the layout.
 
 **Read on every open, no cache.** A listing is one small backend call. Reading fresh means new files show up without watching, and nothing stays in memory after the bar closes.
 
-**Cmd+Up in the editor.** JetBrains takes Cmd+Up in its editor too, and the user asked for the same feature. Cmd+Home still goes to the start of the file, and the key can be changed in Settings > Keyboard Shortcuts.
+**Cmd+Up in the editor.** Cmd+Up works in the editor too, and the user asked for the same feature. Cmd+Home still goes to the start of the file, and the key can be changed in Settings > Keyboard Shortcuts.
 
 ## Tests
 

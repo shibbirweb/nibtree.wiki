@@ -1,4 +1,4 @@
-<!-- Generated from docs/wiki in shibbirweb/git-manager. Do not edit it in the wiki: the next publish overwrites it. -->
+<!-- Generated from docs/wiki in shibbirweb/nibtree. Do not edit it in the wiki: the next publish overwrites it. -->
 
 The bugs we found in the repository row and its buttons (branch, Sync, Commit, Refresh and More Actions), why they happened and how we fixed them. How the row works is in [How Repository Actions Work](How-Repository-Actions-Work); the user side is in [Repository Actions](Repository-Actions).
 

@@ -1,4 +1,4 @@
-<!-- Generated from docs/wiki in shibbirweb/git-manager. Do not edit it in the wiki: the next publish overwrites it. -->
+<!-- Generated from docs/wiki in shibbirweb/nibtree. Do not edit it in the wiki: the next publish overwrites it. -->
 
 The UI is a Svelte 5 app written in TypeScript, in `src/`. It runs inside the macOS web view and talks to Rust only through `src/lib/api.ts`. This page covers the shell, the stores, the rules for runes, keys and menus, and the CodeMirror patterns used everywhere. The feature folders (terminal, search, Markdown, themes, MCP and more) are mapped on [Frontend Modules](Frontend-Modules).
 
@@ -10,7 +10,7 @@ SvelteKit builds the UI with `@sveltejs/adapter-static` and an `index.html` fall
 
 On start, `App.svelte`:
 
-1. loads settings from `~/.gitmanager` (`settings.init()`) and starts the update check;
+1. loads settings from `~/.nibtree` (`settings.init()`) and starts the update check;
 2. asks Rust for the launch mode (`api.getLaunchMode()`) and builds the native menu bar (`appMenu`);
 3. in mergetool mode shows `MergeToolApp`; otherwise opens the folder or workspace file passed on the command line, or restores the last session (`sessionSteps`).
 
@@ -79,7 +79,7 @@ Every text pane is a CodeMirror 6 view, set up in `src/lib/editor/setup.ts`; `la
 
 ## Dialogs, toasts and menus
 
-- `dialogs.confirm`, `dialogs.prompt`, `dialogs.choose` and `dialogs.pick` (a filterable list, `ui/pickList.ts`) in `ui/dialog.svelte.ts` return promises. Destructive actions always ask first with `danger: true`. The Git menu's bigger dialogs (Push, Pull, Reset HEAD, Clone...) go through `views/git/gitDialogs.svelte.ts`, one at a time.
+- `dialogs.confirm`, `dialogs.prompt`, `dialogs.choose` and `dialogs.pick` (a filterable list) in `ui/dialog.svelte.ts` return promises; `DialogHost.svelte` draws them with the UI library's `Dialog`. Destructive actions always ask first with `danger: true`. The Git menu's bigger dialogs (Push, Pull, Reset HEAD, Clone...) go through `views/git/gitDialogs.svelte.ts`, one at a time.
 - `toast.info`, `toast.success` and `toast.error` (`ui/toast.svelte.ts`) show short notes; errors stay longer.
 - `contextMenu.open(event, items)` (`ui/menu.svelte.ts`) shows the custom right-click menu.
 
@@ -91,7 +91,7 @@ Window-level key handlers must skip when `dialogs.active` is set or `event.defau
 
 ## Colors and themes
 
-All colors are CSS tokens in `src/app.css`: `--bg`, `--panel`, `--text`, `--accent`, `--danger`, the `--diff-*`, `--tok-*` and terminal families, and more. The Git Manager Light and Dark themes are the sets in `app.css`; any other color theme is one generated `<style>` element (`themes/apply.ts`) with values from the lazy catalog. `settings.svelte.ts` sets `data-theme` and `data-color-theme` on `<html>`, and code that copies colors out of CSS (xterm, mermaid) rereads them through `themes/watch.ts`. Components never hard-code a color. A new token goes in `app.css`, `themes/tokens.ts` and the catalog's derived colors. See [How Color Themes Work](How-Color-Themes-Work).
+All colors are CSS tokens in the UI library's `styles/colors.css` (generated from `ui/design-tokens/colors.json`): `--bg`, `--panel`, `--text`, `--accent`, `--danger`, the `--diff-*`, `--tok-*` and terminal families, and more. The Nibtree Light and Dark themes are the sets in `colors.css`; any other color theme is one generated `<style>` element (`themes/apply.ts`) with values from the lazy catalog. `settings.svelte.ts` sets `data-theme` and `data-color-theme` on `<html>`, and code that copies colors out of CSS (xterm, mermaid) rereads them through `themes/watch.ts`. Components never hard-code a color. A new token goes in `colors.json` (then `bun run ui:tokens`) and the UI library's `themes/colorTokens.ts` and `themes/derive.ts`. The page and code rules (scrollbars, selectable text, syntax colors) are the library's `styles/base.css` and `styles/code.css`. See [How Color Themes Work](How-Color-Themes-Work).
 
 ## Lessons learned
 

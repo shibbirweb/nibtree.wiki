@@ -1,10 +1,10 @@
-<!-- Generated from docs/wiki in shibbirweb/git-manager. Do not edit it in the wiki: the next publish overwrites it. -->
+<!-- Generated from docs/wiki in shibbirweb/nibtree. Do not edit it in the wiki: the next publish overwrites it. -->
 
-The integrated terminal runs real shells in pseudo terminals (PTYs: the kernel device that makes a program think it talks to a terminal window) and draws them with xterm.js, like VS Code. The user side is in [Terminal](Terminal). Split terminals, find, file links, dropped files and the optional addons are in [How terminal features work](How-Terminal-Features-Work).
+The integrated terminal runs real shells in pseudo terminals (PTYs: the kernel device that makes a program think it talks to a terminal window) and draws them with xterm.js. The user side is in [Terminal](Terminal). Split terminals, find, file links, dropped files and the optional addons are in [How terminal features work](How-Terminal-Features-Work).
 
 ## Why we need it
 
-People run git commands, dev servers and tests next to their code, and VS Code and JetBrains users expect a terminal in the window. Prompts, colors, `vim` and Ctrl+C need a real PTY, not a simple output view.
+People run git commands, dev servers and tests next to their code, and users expect a terminal in the window. Prompts, colors, `vim` and Ctrl+C need a real PTY, not a simple output view.
 
 ## How it works
 
@@ -35,11 +35,11 @@ sequenceDiagram
   Reg-->>View: event "terminal-exited" {terminalId, exitCode}
 ```
 
-The commands are `terminal_shells`, `terminal_spawn`, `terminal_write`, `terminal_resize`, `terminal_close` and `terminal_close_all`, plus `terminal_unstash` and `terminal_reattach` for [Clear Cache](How-Clear-Cache-Works#terminals-keep-running) (arguments in [Commands and Events](Commands-and-Events)). Small and big output chunks take different routes, so the last chunk can arrive after `terminal-exited`; the store waits 250 ms before it closes a terminal that exited with code 0. `exitCode` is null when the shell was killed.
+The commands are `terminal_shells`, `terminal_spawn`, `terminal_write`, `terminal_resize`, `terminal_close` and `terminal_close_all`, plus `terminal_unstash` and `terminal_reattach` for [Clear Cache](How-Clear-Cache-Works#terminals-keep-running) and `terminal_memory` for the [memory details](How-Terminal-Memory-Is-Measured) (arguments in [Commands and Events](Commands-and-Events)). Small and big output chunks take different routes, so the last chunk can arrive after `terminal-exited`; the store waits 250 ms before it closes a terminal that exited with code 0. `exitCode` is null when the shell was killed.
 
 **Shells.** `shell_profiles` reads `/etc/shells`, keeps executable files, removes duplicates by real path and puts the login shell (`$SHELL`, else the passwd entry, for apps opened from Finder) first. zsh, bash and fish start with `-l`, so `PATH` matches Terminal.app. Windows shells are in [Platforms and Signing](Platforms-and-Signing).
 
-**Environment.** The app's environment plus `TERM=xterm-256color`, `COLORTERM=truecolor`, `TERM_PROGRAM=GitManager`, `TERM_PROGRAM_VERSION` (the app version), and `LANG=en_US.UTF-8` when `LANG` is empty (apps opened from Finder have none).
+**Environment.** The app's environment plus `TERM=xterm-256color`, `COLORTERM=truecolor`, `TERM_PROGRAM=Nibtree`, `TERM_PROGRAM_VERSION` (the app version), and `LANG=en_US.UTF-8` when `LANG` is empty (apps opened from Finder have none).
 
 **Killing.** SIGHUP to the shell's process group and the foreground job's group, then SIGKILL after 2 s. At app exit, `shutdown` hangs up every shell, waits up to 300 ms and kills the rest.
 
@@ -65,7 +65,7 @@ flowchart LR
 
 **Keys.** `terminalKeyAction` in `keys.ts` sends each key to the shell, the app, or the view's own copy, paste, clear and select all. Ctrl+` and Ctrl+Shift+` always reach the app (`event.code === "Backquote"`). App keys return false without `preventDefault`, so `workspaceShortcuts.ts` runs them.
 
-**The list.** With several terminals, `TerminalPanel.svelte` shows a list beside the view, as wide as `terminalListWidth` in `state.json` (default 180 px, at least 120). `maxListWidth` in `terminals.ts` caps it so the terminal keeps `MIN_TERMINAL_VIEW_WIDTH` (240 px) in a narrow panel; the saved width stays as dragged.
+**The list.** With several terminals, `TerminalList.svelte` shows a list beside the view (the second pane of the UI library's `SplitPane`), as wide as `terminalListWidth` in `state.json` (default 180 px, at least 120). `maxListWidth` in `terminals.ts` caps it so the terminal keeps `MIN_TERMINAL_VIEW_WIDTH` (240 px) in a narrow panel; the saved width stays as dragged.
 
 **Settings.** `terminalDisplayOptions` in `options.ts` maps preferences to xterm options and `applyChangedOptions` writes only the changed ones, because each write redraws. `buildTerminalFontFamily` in `fonts.ts` adds the Nerd Font fallbacks, and `theme.ts` reads the `--term-*` tokens again on a theme change. Every key is in [How Settings Work](How-Settings-Work).
 
@@ -76,13 +76,15 @@ flowchart LR
 | `src-tauri/src/terminal.rs` | Shells, `spawn_pty`, `PtyProcess`, `TerminalRegistry` |
 | `src-tauri/src/commands/terminal.rs` | The `terminal_*` commands and the exit event |
 | `src/lib/terminal/terminalStore.svelte.ts` | Entries, panel state, moves, exits |
-| `src/lib/terminal/TerminalView.svelte` | xterm, spawn, input, resize, menus |
-| `src/lib/terminal/TerminalHost.svelte`, `TerminalFrame.svelte`, `TerminalSlot.svelte`, `TerminalPanel.svelte` | Placing the views, the panel |
+| `src/lib/terminal/TerminalView.svelte` | The view on the UI library's `TerminalScreen`, and the effects that follow settings and visibility |
+| `src/lib/terminal/terminalController.svelte.ts`, `terminalInstance.ts` | Opening xterm, fitting, Retry, the bell, drops, the menu |
+| `src/lib/terminal/terminalShell.svelte.ts` | Spawning, reconnecting, output with acks, input, resize, the startup status |
+| `src/lib/terminal/TerminalHost.svelte`, `TerminalFrame.svelte`, `TerminalSlot.svelte`, `TerminalPanel.svelte`, `TerminalList.svelte` | Placing the views, the panel and its list |
 | `src/lib/terminal/terminals.ts`, `terminalTabs.ts`, `keys.ts`, `options.ts`, `fonts.ts`, `theme.ts` | Pure helpers |
 
 ## Design decisions
 
-**Kill Terminal does not ask.** CLAUDE.md asks us to confirm destructive actions, but the app cannot tell whether anything runs in a shell, so the question would come every time and teach people to click through it. The user chose VS Code's behavior on 2026-10-01. Closing a Run tab with a running script does ask, because there we know a process runs.
+**Kill Terminal does not ask.** CLAUDE.md asks us to confirm destructive actions, but the app cannot tell whether anything runs in a shell, so the question would come every time and teach people to click through it. The user chose this behavior on 2026-10-01. Closing a Run tab with a running script does ask, because there we know a process runs.
 
 **Hiding keeps shells running**, so a dev server survives a hidden panel.
 
@@ -90,7 +92,7 @@ flowchart LR
 
 **Raw bytes, not strings.** xterm joins a UTF-8 character split between two chunks; decoding each chunk ourselves would break it.
 
-**A clean exit closes, an error stays**, with "[Process exited with code N]", like VS Code.
+**A clean exit closes, an error stays**, with "[Process exited with code N]".
 
 ## Tests
 

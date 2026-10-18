@@ -1,10 +1,11 @@
-<!-- Generated from docs/wiki in shibbirweb/git-manager. Do not edit it in the wiki: the next publish overwrites it. -->
+<!-- Generated from docs/wiki in shibbirweb/nibtree. Do not edit it in the wiki: the next publish overwrites it. -->
 
-Git Manager is a native Git client for macOS with a friendly three pane merge tool, VS Code style workspaces, tabs, blame and history.
+Nibtree is a native Git client for macOS with a friendly three pane merge tool, workspaces, tabs, blame and history.
 
-## Using Git Manager
+## Using Nibtree
 
-- **[Getting Started](Getting-Started)**: Install Git Manager, open your first folder and find your way around the window.
+- **[Getting Started](Getting-Started)**: Install Nibtree, open your first folder and find your way around the window.
+- **[Welcome Screen](Welcome-Screen)**: Find a recent project, open or clone one, and set up the look before your first folder.
 - **[Workspaces](Workspaces)**: Open folders with many repositories, add more folders, and save a workspace to a file.
 - **[Files Panel](Files-Panel)**: Browse your files and see at a glance what git thinks of each one.
 - **[File Operations](File-Operations)**: Create, rename, copy, move and trash files and folders right in the Files panel.
@@ -13,36 +14,45 @@ Git Manager is a native Git client for macOS with a friendly three pane merge to
 - **[Editor and Tabs](Editor-and-Tabs)**: Edit files in tabs, jump between changes and keep an eye on what you changed.
 - **[Pin Reorder and Wrap Tabs](Pin-Reorder-and-Wrap-Tabs)**: Drag tabs into the order you like, pin the ones you always need, and wrap a long row of tabs.
 - **[Single Tab Title](Single-Tab-Title)**: With one file open, see its name centered above the code instead of a lone tab.
-- **[Split Editor](Split-Editor)**: Show several files at once: split the editor right or down, again and again, like JetBrains.
-- **[New File and Unsaved Changes](New-File-and-Unsaved-Changes)**: Open a new tab with Cmd+N, save it later, and get your unsaved work back after a restart, like Sublime Text.
+- **[Split Editor](Split-Editor)**: Show several files at once: split the editor right or down, again and again.
+- **[New File and Unsaved Changes](New-File-and-Unsaved-Changes)**: Open a new tab with Cmd+N, save it later, and get your unsaved work back after a restart.
 - **[Unload Hidden Tabs](Unload-Hidden-Tabs)**: Free the memory of tabs you have not looked at for a while; they open again where you left them.
 - **[Editing Code](Editing-Code)**: Multiple cursors, the Code menu, Go to Line and the IDE features of the editor.
 - **[Code Appearance](Code-Appearance)**: Font weight, line spacing, syntax highlighting, visible whitespace, the cursor, word wrap, indentation detected from each file, and zoom.
 - **[Markdown Editor](Markdown-Editor)**: Edit Markdown with a toolbar, a live preview, diagrams, and a rich editor for the finished page.
 - **[Image and PDF Preview](Image-and-PDF-Preview)**: Open images and PDFs in a preview tab that frees its memory when closed, and compare two versions in a diff.
 - **[Search Everywhere](Search-Everywhere)**: Find files, classes, symbols and text in the whole workspace with double Shift.
-- **[Recent Files](Recent-Files)**: Jump back to the files you worked on last with Cmd+E, like in JetBrains IDEs.
-- **[Navigation Bar](Navigation-Bar)**: Move through your project's folders from the keyboard with Cmd+Up and search each folder, like in JetBrains IDEs.
+- **[Recent Files](Recent-Files)**: Jump back to the files you worked on last with Cmd+E.
+- **[Navigation Bar](Navigation-Bar)**: Move through your project's folders from the keyboard with Cmd+Up and search each folder.
 - **[Find and Replace](Find-and-Replace)**: The editor's find and replace bar, and Replace in Files across the workspace.
 - **[Changes and Commits](Changes-and-Commits)**: Stage what you want, write a message and commit, per repository.
+- **[Sign In Prompts](Sign-In-Prompts)**: Answer a remote's username, password or SSH passphrase question in a dialog instead of a failed push.
+- **[Commit Box Layout](Commit-Box-Layout)**: One commit box at the bottom, or one per repository.
 - **[Repository Actions](Repository-Actions)**: The buttons and the ... menu of each repository in Changes: branch, Sync, Commit and more.
 - **[Commit Options](Commit-Options)**: Commit and push in one go, and sign-off, author, GPG signing and skipping hooks.
 - **[Ignoring Files](Ignoring-Files)**: Add files, folders or extensions to .gitignore from a right-click.
 - **[Diffs](Diffs)**: Compare a file with its last commit side by side and stage single hunks.
 - **[Inline Diffs](Inline-Diffs)**: Show a diff in one column, with removed lines above the new ones.
+- **[Staging View](Staging-View)**: HEAD, the index and the work tree in three panes; stage single changes.
+- **[Revert a Change](Revert-a-Change)**: Throw away one change, or apply one from a commit, from any diff or the editor.
 - **[Resolving Conflicts](Resolving-Conflicts)**: What to do when a merge, rebase or cherry-pick stops on conflicts.
 - **[Merge Tool](Merge-Tool)**: The three pane merge tool: take changes from either side and check the result.
 - **[Blame](Blame)**: See who changed a line, when and why, and jump to that commit.
 - **[History and Log](History-and-Log)**: Browse the commit graph, read commits and undo or copy them.
+- **[Merge Commits](Merge-Commits)**: See which files a merge combined, or its changes to each parent.
 - **[Branches and Tags](Branches-and-Tags)**: Create, switch, merge, rebase, rename and delete branches, and browse tags.
-- **[Branches Popup](Branches-Popup)**: The JetBrains-style branch list: checkout, compare, update, push and merge any branch.
+- **[Branches Popup](Branches-Popup)**: The branch list: checkout, compare, update, push and merge any branch.
 - **[Remotes](Remotes)**: Fetch, pull and push, and what the ahead and behind numbers mean.
 - **[Stashes](Stashes)**: Put work aside and bring it back later.
 - **[Shelf](Shelf)**: Put chosen changes aside as a named patch and bring them back, in full or file by file.
-- **[Git Menu](Git-Menu)**: Every git command in one JetBrains-style menu, including the current file's history.
+- **[Git Menu](Git-Menu)**: Every git command in one menu, including the current file's history.
 - **[Git Dialogs](Git-Dialogs)**: Push, Pull, Update Project, Merge, Rebase, Reset, Rollback, Remotes and Clone, with their options.
 - **[Interactive Rebase](Interactive-Rebase)**: Reorder, reword, squash, edit and drop commits before you share them.
 - **[Worktrees](Worktrees)**: Check out several branches of one repository in separate folders.
+- **[AI Agents](AI-Agents)**: Run AI coding agents in your worktrees from the AI panel and see what each one is doing.
+- **[AI Tasks](AI-Tasks)**: Work on several branches of one project at once: a task per worktree, agents racing, ready to run.
+- **[AI Usage](AI-Usage)**: See how much of Claude Code's and Codex's 5-hour and weekly limits you used, in the status bar.
+- **[Keep Computer Awake](Keep-Computer-Awake)**: Keep the screen on and the computer from sleeping while AI agents work: On, Agent or Off.
 - **[Submodules](Submodules)**: Repositories inside a repository: see their changes and init, update, add or remove them.
 - **[Git LFS](Git-LFS)**: Large files stored with Git LFS: badges, sizes in diffs, track patterns, pull and prune.
 - **[GitHub](GitHub)**: Sign in to GitHub to share a project, sync a fork and create gists.
@@ -56,19 +66,20 @@ Git Manager is a native Git client for macOS with a friendly three pane merge to
 - **[Settings Search](Settings-Search)**: Type in the Settings search field to find a setting and see its matches highlighted.
 - **[Color Themes](Color-Themes)**: Pick a light and a dark color theme from 37, including high contrast ones.
 - **[Settings Terminal and Automation](Settings-Terminal-and-Automation)**: Every option of the Terminal, GitHub and Automation sections of Settings.
-- **[Settings Files](Settings-Files)**: What is in ~/.gitmanager, editing settings.json by hand, and fixing a broken file.
-- **[Updates](Updates)**: How Git Manager tells you about new versions, and the beta channel.
+- **[Settings Files](Settings-Files)**: What is in ~/.nibtree, editing settings.json by hand, and fixing a broken file.
+- **[Updates](Updates)**: How Nibtree tells you about new versions, and the beta channel.
 - **[Status Bar and Help](Status-Bar-and-Help)**: The status bar, picking the active repository, and how to report a bug or ask for a feature.
+- **[Notifications](Notifications)**: Messages about pushes, pulls and other events: pop-up balloons and the Notifications panel that keeps them.
 - **[Memory Use](Memory-Use)**: The memory readout, its breakdown and GPU rows, and the debug memory log.
 - **[Clear Cache](Clear-Cache)**: Give back all the memory the window holds with one click; the folder and tabs come back.
-- **[MCP and CLI](MCP-and-CLI)**: Let AI tools such as Claude Code, and scripts in a terminal, use Git Manager safely.
-- **[Git Mergetool](Git-Mergetool)**: Use Git Manager as the merge tool for git on the command line.
+- **[MCP and CLI](MCP-and-CLI)**: Let AI tools such as Claude Code, and scripts in a terminal, use Nibtree safely.
+- **[Git Mergetool](Git-Mergetool)**: Use Nibtree as the merge tool for git on the command line.
 - **[Keyboard Shortcuts](Keyboard-Shortcuts)**: Every keyboard shortcut on one page.
 - **[Keyboard Shortcuts Editor](Keyboard-Shortcuts-Editor)**: The keys of the editor, the find bar, Markdown, the merge tool, lists and dialogs.
 - **[Troubleshooting](Troubleshooting)**: Common problems and how to fix them.
 - **[Troubleshooting Git](Troubleshooting-Git)**: Git not found, failing hooks, signing in and common git errors.
 
-## Working on Git Manager
+## Working on Nibtree
 
 - **[Developer Guide](Developer-Guide)**: Start here: set up the project, run it, and find your way around these pages.
 - **[Architecture](Architecture)**: How the Rust backend, the Svelte frontend and git fit together.
@@ -82,18 +93,27 @@ Git Manager is a native Git client for macOS with a friendly three pane merge to
 - **[How Terminal Features Work](How-Terminal-Features-Work)**: Split groups, find, file links, drops and the terminal addons, each lazy and switchable.
 - **[Terminal Bugs We Fixed](Terminal-Bugs-We-Fixed)**: The terminal bugs we found, why they happened and how we fixed them.
 - **[Frontend](Frontend)**: The shell, stores, Svelte 5 runes, the API bridge, keys, menus and colors.
-- **[How the Rich Markdown Editor Works](How-the-Rich-Markdown-Editor-Works)**: How Preview Only edits the page and writes changes back block by block without reformatting the file.
+- **[How the Rich Markdown Editor Works](How-the-Rich-Markdown-Editor-Works)**: How the Rich Editor edits the page and patches each edit onto the file's own text, refusing files it cannot keep exactly.
+- **[Rich Markdown Bugs We Fixed](Rich-Markdown-Bugs-We-Fixed)**: The Rich Editor bugs we found, why they happened and how we fixed them.
 - **[Git Menu Links](Git-Menu-Links)**: How Open Repository in Browser and the GitHub link items turn remote URLs into web pages.
 - **[Menu Keys and Routing](Menu-Keys-and-Routing)**: How one key press runs either a page handler or a menu item, never both.
 - **[Frontend Modules](Frontend-Modules)**: The feature folders in src/lib, their stores, and what loads only on first use.
 - **[Blame Bugs We Fixed](Blame-Bugs-We-Fixed)**: The blame bugs we found, why they happened and how we fixed them.
+- **[Project Color And Title Bar](Project-Color-And-Title-Bar)**: The project's color glow and the macOS window buttons in the top bar.
+- **[One Diff View](One-Diff-View)**: How every place that shows a diff shares one view, its panes and its buttons.
+- **[Diff Bugs We Fixed](Diff-Bugs-We-Fixed)**: The diff view bugs we found, why they happened and how we fixed them.
+- **[Merge Tool Layouts](Merge-Tool-Layouts)**: The merge tool's Columns and Stacked layouts: one set of editors moved between two frames.
+- **[Merge Tool Bugs We Fixed](Merge-Tool-Bugs-We-Fixed)**: The merge tool bugs we found, why they happened and how we fixed them.
+- **[Color Theme Bugs We Fixed](Color-Theme-Bugs-We-Fixed)**: The color theme bugs we found, why they happened and how we fixed them.
+- **[How the Connected Diff Works](How-the-Connected-Diff-Works)**: Side by side without padding: each side scrolls itself, bands join the changes.
+- **[Rounded Panels Bugs We Fixed](Rounded-Panels-Bugs-We-Fixed)**: The rounded panels bugs we found, why they happened and how we fixed them.
 - **[Update Bugs We Fixed](Update-Bugs-We-Fixed)**: The update check and link bugs we found, why they happened and how we fixed them.
 - **[Status Bar Bugs We Fixed](Status-Bar-Bugs-We-Fixed)**: The status bar and Help link bugs we found, why they happened and how we fixed them.
 - **[MCP and CLI Bugs We Fixed](MCP-and-CLI-Bugs-We-Fixed)**: The MCP server and command line tool bugs we found, why they happened and how we fixed them.
 - **[Repository Actions Bugs We Fixed](Repository-Actions-Bugs-We-Fixed)**: The repository row and Changes title bar bugs we found, why they happened and how we fixed them.
 - **[How the Changes Tab Works](How-the-Changes-Tab-Works)**: The Changes tab opened from the status bar: every uncommitted file compared with the last commit.
 - **[CodeMirror Patterns](CodeMirror-Patterns)**: State fields, compartments, widgets, keymaps and update rules for every text pane.
-- **[How the Cursor Works](How-the-Cursor-Works)**: The editor cursor settings: shapes, blinking, smooth movement and extra caret height.
+- **[How the Cursor Works](How-the-Cursor-Works)**: The editor cursor settings and the rounded selection: shapes, blinking, smooth movement and extra caret height.
 - **[How Editor Features Work](How-Editor-Features-Work)**: Auto-close, completion, folding, indent guides, the margin line and the languages, each switchable and lazy.
 - **[How the Path Bar Works](How-the-Path-Bar-Works)**: The slim bar above the code: breadcrumbs, badges and icon actions, and how it collapses when narrow.
 - **[Commands and Events](Commands-and-Events)**: Index of the backend commands, plus every event and channel.
@@ -105,22 +125,32 @@ Git Manager is a native Git client for macOS with a friendly three pane merge to
 - **[Testing](Testing)**: How the Rust and Vitest suites work, test repositories and what to test.
 - **[Test Suites](Test-Suites)**: Every Vitest and Rust test file, folder by folder, and what it covers.
 - **[Debugging](Debugging)**: Web view devtools, Rust logs, reading IPC errors and common dead ends.
-- **[Debugging with MCP](Debugging-with-MCP)**: Inspect, measure and drive the running app with the MCP tools and git-manager cli.
+- **[Debugging with MCP](Debugging-with-MCP)**: Inspect, measure and drive the running app with the MCP tools and nibtree cli.
 - **[Measuring Setting Memory](Measuring-Setting-Memory)**: How the memory cost of each setting was measured, the results, and the marks in Settings.
+- **[How Terminal Memory Is Measured](How-Terminal-Memory-Is-Measured)**: The Terminals rows in the memory details: each shell's process tree, summed per terminal.
 - **[How Markdown Diagrams Work](How-Markdown-Diagrams-Work)**: Mermaid diagrams in a hidden frame that leaves memory with the last document.
-- **[Releases and CI](Releases-and-CI)**: CI, the beta and stable release workflows, and the wiki deploy.
+- **[Releases and CI](Releases-and-CI)**: CI and the beta and stable release workflows.
+- **[Publishing the Wiki](Publishing-the-Wiki)**: How wiki.yml turns docs/wiki into the GitHub wiki.
 - **[Versioning and Changelog](Versioning-and-Changelog)**: Where the version lives, the changelog rules and scripts/version.ts.
+- **[Browser Version Packages](Browser-Version-Packages)**: The browser version's npm packages, their CI on six platforms and publishing them with each release.
+- **[Browser Release Checks](Browser-Release-Checks)**: How a browser version release is rehearsed, checked after publishing, and finished when it breaks halfway.
+- **[Docker Image](Docker-Image)**: The browser version's Docker image: what is inside, its CI on amd64 and arm64, and publishing it.
 - **[Platforms and Signing](Platforms-and-Signing)**: Code signing and notarization, and the plan for Windows and Linux.
 - **[Windows Support](Windows-Support)**: What the code does differently on Windows: console windows, the home folder, PATH and paths.
 - **[Windows Bugs We Fixed](Windows-Bugs-We-Fixed)**: Bugs the Windows CI job found, why they happened and the fixes.
 - **[Windows MCP and CLI](Windows-MCP-and-CLI)**: The command line tool as a console program, the screenshot and quoting on Windows.
 - **[Docs and Screenshots](Docs-and-Screenshots)**: How this wiki is built, how screenshots are taken, and keeping docs in sync.
+- **[UI Library](UI-Library)**: The Svelte component library, its showcase and the design tokens shared by every platform.
+- **[UI Library MCP](UI-Library-MCP)**: The MCP server that answers AI agents' questions about components, tokens, icons and rules.
+- **[UI Library Bugs](UI-Library-Bugs)**: Bugs fixed in the UI library: what you saw, why, and the fix.
+- **[UI Library Migration](UI-Library-Migration)**: How the app uses the library as a local package and moves onto it, screen by screen.
 - **[Contributing](Contributing)**: Code style, commits, pull requests and the docs checklist.
 
 ### How each feature works
 
 One chapter per feature: why it exists, how it works, the decisions behind it and the bugs we fixed.
 
+- **[Welcome screen](How-the-Welcome-Screen-Works)**
 - **[Workspaces and folders](How-Workspaces-Work)**
 - **[Files panel](How-the-Files-Panel-Works)**
 - **[File operations](How-File-Operations-Work)**
@@ -140,15 +170,20 @@ One chapter per feature: why it exists, how it works, the decisions behind it an
 - **[Navigation Bar](How-the-Navigation-Bar-Works)**
 - **[Find and replace](How-Find-and-Replace-Works)**
 - **[Changes and commits](How-Changes-and-Commits-Work)**
+- **[Sign-in prompts](How-Sign-In-Prompts-Work)**
+- **[Commit box layout](How-the-Commit-Box-Layout-Works)**
 - **[Repository actions](How-Repository-Actions-Work)**
 - **[Commit options](How-Commit-Options-Work)**
 - **[Ignoring files](How-Ignoring-Files-Works)**
 - **[Diffs](How-Diffs-Work)**
 - **[Inline diffs](How-the-Inline-Diff-Works)**
+- **[Staging view](How-the-Staging-View-Works)**
+- **[Revert a change](How-Reverting-a-Change-Works)**
 - **[Resolving conflicts](How-Conflict-Resolution-Works)**
 - **[Merge tool](How-the-Merge-Tool-Works)**
 - **[Blame](How-Blame-Works)**
 - **[History and log](How-the-Log-Works)**
+- **[Merge commits](How-Merge-Commits-Work)**
 - **[Commit tabs](How-Commit-Tabs-Work)**
 - **[Branches and tags](How-Branches-and-Tags-Work)**
 - **[Branches popup](How-the-Branches-Popup-Works)**
@@ -159,6 +194,10 @@ One chapter per feature: why it exists, how it works, the decisions behind it an
 - **[Git dialogs](How-the-Git-Dialogs-Work)**
 - **[Interactive rebase](How-Interactive-Rebase-Works)**
 - **[Worktrees](How-Worktrees-Work)**
+- **[AI agents](How-the-AI-Panel-Works)**
+- **[AI usage](How-AI-Usage-Works)**
+- **[Keep computer awake](How-Keep-Awake-Works)**
+- **[AI tasks](How-AI-Tasks-Work)**
 - **[Submodules](How-Submodules-Work)**
 - **[Git LFS](How-Git-LFS-Works)**
 - **[GitHub account](How-GitHub-Works)**
@@ -173,6 +212,7 @@ One chapter per feature: why it exists, how it works, the decisions behind it an
 - **[Rounded panels](How-Rounded-Panels-Work)**
 - **[Updates and release channels](How-Updates-Work)**
 - **[Status bar and help links](How-the-Status-Bar-Works)**
+- **[Notifications](How-Notifications-Work)**
 - **[Memory readout and memory log](How-Memory-Is-Measured)**
 - **[Clear Cache](How-Clear-Cache-Works)**
 - **[MCP server and command line tool](How-MCP-and-CLI-Work)**
@@ -180,6 +220,6 @@ One chapter per feature: why it exists, how it works, the decisions behind it an
 
 ## Elsewhere
 
-- [Download the latest release](https://github.com/shibbirweb/git-manager/releases/latest)
-- [Source code](https://github.com/shibbirweb/git-manager)
-- [Report a bug or request a feature](https://github.com/shibbirweb/git-manager/issues/new/choose)
+- [Download the latest release](https://github.com/shibbirweb/nibtree/releases/latest)
+- [Source code](https://github.com/shibbirweb/nibtree)
+- [Report a bug or request a feature](https://github.com/shibbirweb/nibtree/issues/new/choose)

@@ -1,10 +1,10 @@
-<!-- Generated from docs/wiki in shibbirweb/git-manager. Do not edit it in the wiki: the next publish overwrites it. -->
+<!-- Generated from docs/wiki in shibbirweb/nibtree. Do not edit it in the wiki: the next publish overwrites it. -->
 
-A workspace is one or more folders opened together, like a VS Code multi-root workspace, each holding any number of git repositories (nested too) or none. The user side is in [Workspaces](Workspaces).
+A workspace is one or more folders opened together (a multi-root workspace), each holding any number of git repositories (nested too) or none. The user side is in [Workspaces](Workspaces).
 
 ## Why we need it
 
-Many people keep several projects in one folder, so, like VS Code, we open any folder and find every repository inside:
+Many people keep several projects in one folder, so, we open any folder and find every repository inside:
 
 - **The backend finds repositories.** Scanning runs in Rust; only the list of roots crosses the bridge.
 - **The UI uses absolute paths.** Two folders can both contain `src/index.ts`, so we convert to repo-relative paths only for git.
@@ -51,11 +51,11 @@ Once the repositories are known the workspace is on screen, and `loadAllChanges`
 
 ### Workspace files and the session
 
-Workspace files (`.gitmanager-workspace` and VS Code `.code-workspace`) and which folders reopen at start are in [How workspace files work](How-Workspace-Files-Work).
+Workspace files (`.nibtree-workspace` and VS Code `.code-workspace`) and which folders reopen at start are in [How workspace files work](How-Workspace-Files-Work).
 
 ### Showing or hiding the activity bars
 
-The activity bars are the icon strips at each edge. Two header buttons left of the theme button, and View > Left Activity Bar and Right Activity Bar, call `settings.toggleActivityBar(side)`, which flips `leftBarVisible` or `rightBarVisible` (default `true`) in `state.json`. `Workspace.svelte` leaves a hidden bar out, and `ACTIVITY_BARS` counts 44 px per visible bar in the panel width math. The button icon, `views/LayoutToggleIcon.svelte`, is a small window with that side filled while the bar shows, like VS Code's layout controls.
+The activity bars are the icon strips at each edge. Two header buttons left of the theme button, and View > Left Activity Bar and Right Activity Bar, call `settings.toggleActivityBar(side)`, which flips `leftBarVisible` or `rightBarVisible` (default `true`) in `state.json`. `Workspace.svelte` leaves a hidden bar out, and `ACTIVITY_BARS` counts 44 px per visible bar in the panel width math. The button icon, `views/LayoutToggleIcon.svelte`, is a small window with that side filled while the bar shows.
 
 ## Where the code lives
 
@@ -67,7 +67,7 @@ The activity bars are the icon strips at each edge. Two header buttons left of t
 | `src/lib/stores/repo.svelte.ts` | `openFolders`, `opening`, `loadAllChanges`, `closeWorkspace`, `rediscover`, `rescan` |
 | `src/lib/views/OpeningProgress.svelte`, `src/lib/stores/openingProgress.ts` | The opening card and its texts |
 | `src/lib/stores/workspacePaths.ts` | `folderFor`, `locateAbsolute`, `relativeTo`, `joinPath` |
-| `src/lib/views/Header.svelte`, `LayoutToggleIcon.svelte`, `Workspace.svelte` | The activity bar toggles and widths |
+| `src/lib/views/Header.svelte`, `Workspace.svelte` | The activity bar toggles (library `Button` with a `layout` glyph) and widths |
 
 ## Design decisions
 
@@ -99,11 +99,6 @@ The activity bars are the icon strips at each edge. Two header buttons left of t
 - **Why it happened:** `openFolders` caught errors only around `api.openWorkspace`. Anything that threw later, such as a bad reply, rejected a promise nobody caught.
 - **The fix and why we chose it:** `openFolders` never throws: any error is a toast from the pure `openFailure` (`openingProgress.ts`) naming the folder and the error. One catch in the store covers every caller.
 
-**The welcome screen did not fit a short window.**
-- **The issue:** in a short window the card was cut off at the top and bottom.
-- **Why it happened:** `align-items: center` on a `100vh` screen with `overflow: hidden` pushes a taller card past both edges.
-- **The fix and why we chose it:** `Welcome.svelte` centers with `margin: auto` (never past the top), caps the card at the window height and lets the recent lists scroll inside it. Plain CSS, no resize code.
-
 **Option+Cmd+B did not match.**
 - **The issue:** a check on `event.key` never fired, so the Files panel did not toggle.
 - **Why it happened:** on macOS, Option changes the typed character, so `event.key` is not `b`.
@@ -121,4 +116,4 @@ The opening card, live watchers and the unsaved-changes dialog need a check by h
 
 - Update this page when scanning, opening progress or rescans change, and [How workspace files work](How-Workspace-Files-Work) or [How folder watching works](How-Folder-Watching-Works) for their parts.
 - Update [Workspaces](Workspaces) for visible changes.
-- Retake `welcome.png`, `window-overview.png`, `workspace-folders.png`, `repository-switcher.png`, `init-repository.png`, `scan-repositories.png`, `unsaved-changes-close.png` and `workspace-opening.png` when they change. See [Docs and Screenshots](Docs-and-Screenshots).
+- Retake `window-overview.png`, `workspace-folders.png`, `repository-switcher.png`, `init-repository.png`, `scan-repositories.png`, `unsaved-changes-close.png` and `workspace-opening.png` when they change. See [Docs and Screenshots](Docs-and-Screenshots).

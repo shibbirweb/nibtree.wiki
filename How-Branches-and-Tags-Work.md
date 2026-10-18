@@ -1,4 +1,4 @@
-<!-- Generated from docs/wiki in shibbirweb/git-manager. Do not edit it in the wiki: the next publish overwrites it. -->
+<!-- Generated from docs/wiki in shibbirweb/nibtree. Do not edit it in the wiki: the next publish overwrites it. -->
 
 The Branches panel lists local branches, remote branches, tags, stashes and worktrees of the active repository, and its branch actions start from context menus. The same actions also run from the [Branches popup](How-the-Branches-Popup-Works) and the repository rows in Changes ([How Repository Actions Work](How-Repository-Actions-Work)), for any repository. For the user side, see [Branches and Tags](Branches-and-Tags).
 
@@ -106,13 +106,13 @@ New and renamed branch names are checked by `validateBranchName` before git ever
 
 | File | What it does |
 | --- | --- |
-| `src/lib/views/Sidebar.svelte` | The Branches panel: filter, rows, keyboard, menus |
+| `src/lib/views/Sidebar.svelte` | The Branches panel: filter, a library `List` (role tree), Delete and Space keys, menus |
 | `src/lib/views/PanelHead.svelte` | Title row with buttons and a close X, shared by sidebar panels |
 | `src/lib/views/sidebar/tree.ts` | `buildRows`: flat row model with folder grouping |
 | `src/lib/views/sidebar/collapse.svelte.ts` | Saved and temporary collapse state |
-| `src/lib/views/sidebar/RowContent.svelte` | One row: icon, label, ahead and behind |
+| `src/lib/views/sidebar/RowContent.svelte` | One row (a library `Row`): icon, label, ahead and behind, hover buttons |
 | `src/lib/views/sidebar/actions.ts` | Menus, confirmations, `RepoTarget`, `validateBranchName` |
-| `src/lib/ui/menu.svelte.ts`, `src/lib/ui/ContextMenuHost.svelte` | `contextMenu.open` and the right-click menu itself |
+| `src/lib/ui/menu.svelte.ts`, `src/lib/ui/ContextMenuHost.svelte` | `contextMenu.open` and the right-click menu itself (the library's `Menu`) |
 | `src/lib/ui/dialog.svelte.ts`, `src/lib/ui/DialogHost.svelte` | `dialogs.confirm` and `dialogs.prompt`, used for every branch dialog |
 | `src/lib/stores/repo.svelte.ts` | `refs`, `stashes`, `refreshActive`, `run`, `runOp` |
 | `src-tauri/src/commands/branch.rs` | Branch commands |

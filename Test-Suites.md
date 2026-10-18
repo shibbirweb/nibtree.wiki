@@ -1,4 +1,4 @@
-<!-- Generated from docs/wiki in shibbirweb/git-manager. Do not edit it in the wiki: the next publish overwrites it. -->
+<!-- Generated from docs/wiki in shibbirweb/nibtree. Do not edit it in the wiki: the next publish overwrites it. -->
 
 This is the list of what the tests cover, folder by folder. How to run them, the helpers and the rules are on [Testing](Testing). On 2 October 2026 the Vitest suites held 934 tests in 96 files and the Rust code had 424 `#[test]` functions for `cargo test`; the numbers grow with every feature, so treat them as a rough size, not a target.
 
@@ -19,18 +19,17 @@ Files are `<name>.test.ts` next to the module they test. Folders are under `src/
 | `scripts/` | `scriptsModel`, `scriptRun`, `nodeVersion` | the Scripts tree, the run command, Node version ranges and LTS names |
 | `search/` | `doubleShift`, `searchTabs`, `popupRows`, `fileSearchModel`, `symbolSearchModel`, `textSearchModel`, `replaceModel` | double Shift, the popup tabs and rows, result models, Replace in Files |
 | `markdown/` | `render`, `format`, `links`, `highlight`, `scrollSync`, `richSync`, `slug`, `viewMode` | rendering, toolbar formatting, links and images, code highlight, scroll sync, rich editor write back, heading ids, view modes |
-| `themes/` | `catalog`, `color`, `themeIndex`, `apply` | every theme's tokens and WCAG contrast, color math, the theme list, applying a theme |
+| `themes/` | `apply`, `appCss` (`catalog`, `themeIndex` and `color` are in the UI library) | every theme's tokens and WCAG contrast, color math, the theme list, applying a theme |
 | `console/` | `consoleModel` | merging Git Console entries, the filter and the rows |
 | `shelf/` | `shelfModel` | the Shelf list |
 | `ignore/` | `gitignore` | escaped patterns for files and folders |
 | `mcp/` | `toolDefs`, `toolStates`, `args`, `connect`, `menuCommands`, `perfModel` | UI tool definitions, tool switches, argument checks, connect commands, menu tools, performance sampling |
 | `debug/` | `memoryEvents` | naming the scroll areas for the memory log |
-| `ui/` | `menuNav`, `pickList` | context menu keyboard navigation, the pick dialog's filter |
 | `update/` | `releases`, `update` | channels, the safe Markdown renderer, issue links, changelog parsing and semver |
 | `views/` | `workspaceShortcuts`, `recentEntries` | window shortcuts, Open Recent entries |
 | `views/changes/` | `sections`, `drafts`, `fileStatus`, `repoMenu`, `repoPickers`, `sync`, `commitOptions` | grouping and selection, drafts, row ids, the repository ... menu and pickers, Sync Changes, commit options |
 | `views/files/` | `tones`, `reveal`, `locate`, `mediaPreview`, `previewSource`, `selection`, `fileOps`, `fileNames`, `dragDrop` | status colors, revealing and locating a file, previews and their `gmpreview` URLs, multi-select, file operation menus and keys, names, drag and drop |
-| `views/git/` | `branchPopup`, `gitOptions`, `integrateOptions`, `rebaseModel`, `patchLines`, `github`, `lfs/lfsModel`, `submodules/submoduleModel`, `worktrees/worktreeModel` | Branches popup, dialog options, Merge and Rebase options, the interactive rebase list, patches, GitHub links, LFS, submodules, worktrees |
+| `views/git/` | `branchPopup`, `gitOptions`, `integrateOptions`, `rebaseModel`, `github`, `lfs/lfsModel`, `submodules/submoduleModel`, `worktrees/worktreeModel` | Branches popup, dialog options, Merge and Rebase options, the interactive rebase list, GitHub links, LFS, submodules, worktrees |
 | `views/github/` | `githubModel` | GitHub dialogs and results |
 | `scripts/` (repository root) | `versioning`, `wiki` | version and changelog tools, the wiki checks |
 

@@ -1,10 +1,10 @@
-<!-- Generated from docs/wiki in shibbirweb/git-manager. Do not edit it in the wiki: the next publish overwrites it. -->
+<!-- Generated from docs/wiki in shibbirweb/nibtree. Do not edit it in the wiki: the next publish overwrites it. -->
 
 Every file you open gets a tab with a CodeMirror 6 editor, with change markers against the last commit, inline conflict actions, blame, and next or previous change navigation. The user side is in [Editor and Tabs](Editor-and-Tabs). Commands, keys and the look of the text are in [How editing code works](How-Editing-Code-Works), the bar above the code in [How the path bar works](How-the-Path-Bar-Works), and the Markdown preview in [How the Markdown Editor Works](How-the-Markdown-Editor-Works).
 
 ## Why we need it
 
-Fixing a conflict or a typo should not mean switching editors. People expect VS Code and JetBrains tabs: a single click previews, a double click or an edit keeps the tab, and every tab remembers its cursor, undo history and unsaved text. CodeMirror 6 is small, renders only visible lines and loads languages on demand.
+Fixing a conflict or a typo should not mean switching editors. People expect editor tabs where a single click previews, a double click or an edit keeps the tab, and every tab remembers its cursor, undo history and unsaved text. CodeMirror 6 is small, renders only visible lines and loads languages on demand.
 
 ## How it works
 
@@ -29,9 +29,9 @@ stateDiagram-v2
 
 A tab can also hold a commit, a terminal, a Git history or compare view, a shelved file, a branch comparison or a branch against the working tree. Each has a pseudo path that never starts with `/`, checked by `isPseudoTab` (`stores/pseudoTabs.ts`). See [How commit tabs work](How-Commit-Tabs-Work#other-tabs-that-are-not-files) and [How the terminal works](How-the-Terminal-Works).
 
-`EditorTabs.svelte` draws the strip: the Diff tab (while a change is selected), then the tabs. `Workspace.svelte` renders one `FileView` per file tab and hides the inactive ones ([unused ones sleep](How-Unloading-Hidden-Tabs-Works)).
+`EditorTabs.svelte` draws the strip: the Diff tab (while a change is selected), then the tabs. `EditorGroupContent.svelte` renders one `FileView` per file tab and hides the inactive ones ([unused ones sleep](How-Unloading-Hidden-Tabs-Works)).
 
-Right under the strip, each `FileView` draws one slim bar, like JetBrains: the breadcrumbs and badges, then icon buttons for the change arrows, Blame, Copy relative path and the Markdown view switch. How it collapses when narrow, and why it replaced two rows, is in [How the path bar works](How-the-Path-Bar-Works).
+Right under the strip, each `FileView` draws one slim bar: the breadcrumbs and badges, then icon buttons for the change arrows, Blame, Copy relative path and the Markdown view switch. How it collapses when narrow, and why it replaced two rows, is in [How the path bar works](How-the-Path-Bar-Works).
 
 ### Opening a file and its markers
 
@@ -62,7 +62,7 @@ The editor is built from `baseExtensions` in `src/lib/editor/setup.ts` (the them
 - `changeMarkField`, `changeGutter` and `scrollMarkers` for the colored gutter bars and the overview ruler beside the scrollbar,
 - `blameExtension` for blame (see [How blame works](How-Blame-Works)).
 
-`changeMarks` in `src/lib/editor/lineDiff.ts` is a line-level Myers diff that reruns 200 ms after you stop typing; past `MAX_EDITS` (4000) it marks the whole range as one change. `markSource` lets conflict regions win over plain changes. **Previous** and **Next** (Shift+F7 and F7) use `sectionTarget` from `navigation.ts`, which wraps around.
+The backend's `line_change_marks` computes the marks 200 ms after you stop typing (`FileGitInfo`); `markSource` lets conflicts win over plain changes. A click on a bar reverts it ([How reverting a change works](How-Reverting-a-Change-Works)). **Previous** and **Next** (Shift+F7 and F7) use `sectionTarget` from `navigation.ts`, which wraps around.
 
 ### Saving and reverting
 
@@ -74,8 +74,10 @@ Saving writes through `writeWorktreeFile` with the remembered `eol` and refreshe
 
 | File | What it does |
 | --- | --- |
-| `src/lib/views/files/FileView.svelte` | One editor tab: load, save, markers, navigation, the path bar |
-| `src/lib/views/EditorTabs.svelte` | The tab strip and its menu |
+| `src/lib/views/files/FileView.svelte` | One editor tab |
+| `src/lib/views/files/fileEditor.svelte.ts` | The CodeMirror editor |
+| `src/lib/views/files/fileSave.svelte.ts` | Save, auto save |
+| `src/lib/views/EditorTabs.svelte`, `editorTabMenu.ts` | The tab strip and its menu |
 | `src/lib/views/EmptyMain.svelte` | The empty editor area with the Navigation Bar; buttons reuse `openQuickOpen`, `openFileSearch`, `openNavigationBar` |
 | `src/lib/views/workspaceShortcuts.ts` | Which window shortcut a key means |
 | `src/lib/stores/tabs.ts` | Pure tab rules |
@@ -104,7 +106,7 @@ Saving writes through `writeWorktreeFile` with the remembered `eol` and refreshe
 **A selection inside one line was invisible.**
 - **The issue:** selecting text inside one line showed no selection at all.
 - **Why it happened:** CodeMirror draws the selection behind the text, and the opaque current line background on the cursor's line covered it.
-- **The fix and why we chose it:** `activeLine.ts` highlights the current line only while nothing is selected, like VS Code and JetBrains, tested in `activeLine.test.ts`. It was found with the MCP `inspect_elements` tool in the real app.
+- **The fix and why we chose it:** `activeLine.ts` highlights the current line only while nothing is selected, tested in `activeLine.test.ts`. It was found with the MCP `inspect_elements` tool in the real app.
 
 The toolbar and breadcrumb bugs moved with the bar to [How the path bar works](How-the-Path-Bar-Works#bugs-we-fixed).
 

@@ -1,4 +1,4 @@
-<!-- Generated from docs/wiki in shibbirweb/git-manager. Do not edit it in the wiki: the next publish overwrites it. -->
+<!-- Generated from docs/wiki in shibbirweb/nibtree. Do not edit it in the wiki: the next publish overwrites it. -->
 
 The keys of the text editor, the find bar, Markdown files, diffs, the merge tool, and the lists and dialogs of the app. Keys are written as on a Mac keyboard. The window and menu shortcuts are on [Keyboard Shortcuts](Keyboard-Shortcuts).
 
@@ -55,7 +55,7 @@ Sort Lines has no key.
 | Option+Left and Option+Right | Move by word |
 | Ctrl+Left and Ctrl+Right | Move by code element |
 | Cmd+Left and Cmd+Right | Start and end of the line |
-| Cmd+Home and Cmd+Down | Start and end of the file (Cmd+Up opens the [Navigation Bar](Navigation-Bar), as in JetBrains IDEs) |
+| Cmd+Home and Cmd+Down | Start and end of the file (Cmd+Up opens the [Navigation Bar](Navigation-Bar)) |
 | Ctrl+Up and Ctrl+Down, Page Up and Page Down | Move a page |
 | Option+Backspace and Option+Delete | Delete a word |
 | Cmd+Backspace and Cmd+Delete | Delete to the start or end of the line |
@@ -84,11 +84,11 @@ See [Find and Replace](Find-and-Replace).
 
 | Keys | Action |
 | --- | --- |
-| Cmd+I | Italic, in the source editor and in Preview Only |
-| Cmd+K | Link, in the source editor and in Preview Only |
-| Cmd+B | Bold, in the source editor and in Preview Only |
+| Cmd+I | Italic, in the source editor and in the Rich Editor |
+| Cmd+K | Link, in the source editor and in the Rich Editor |
+| Cmd+B | Bold, in the source editor and in the Rich Editor |
 | Cmd+S | Save, also from either preview |
-| Cmd-click a link | Open it, in Preview Only (in the split preview a plain click opens it) |
+| Cmd-click a link | Open it, in the Rich Editor (in the split preview a plain click opens it) |
 
 While you type in a Markdown file, Cmd+B makes text bold instead of hiding the sidebar. Click outside the text, for example on the file tree, and Cmd+B hides the sidebar again. See [Markdown Editor](Markdown-Editor).
 

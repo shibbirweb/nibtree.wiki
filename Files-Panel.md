@@ -1,4 +1,4 @@
-<!-- Generated from docs/wiki in shibbirweb/git-manager. Do not edit it in the wiki: the next publish overwrites it. -->
+<!-- Generated from docs/wiki in shibbirweb/nibtree. Do not edit it in the wiki: the next publish overwrites it. -->
 
 The Files panel on the right is a tree of every file in your workspace. Use it to open files, and to see at a glance which ones git thinks are new, changed or in conflict.
 
@@ -26,7 +26,7 @@ Files show one plain icon by default. To see an icon for each file type, pick **
 
 ## Status letters and colors
 
-Each changed file has a letter on the right and a matching color, like in VS Code: blue for changed, green for new, red for deleted or conflicted. Hover the letter to read the full state, for example "Modified (staged), modified (not staged)".
+Each changed file has a letter on the right and a matching color: blue for changed, green for new, red for deleted or conflicted. Hover the letter to read the full state, for example "Modified (staged), modified (not staged)".
 
 | Letter | Meaning |
 | --- | --- |

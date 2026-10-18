@@ -1,10 +1,10 @@
-<!-- Generated from docs/wiki in shibbirweb/git-manager. Do not edit it in the wiki: the next publish overwrites it. -->
+<!-- Generated from docs/wiki in shibbirweb/nibtree. Do not edit it in the wiki: the next publish overwrites it. -->
 
 The Changes sidebar lists what changed in every repository of the workspace (Conflicts, Staged and Changes), where you stage, unstage, discard and commit. The user side is in [Changes and Commits](Changes-and-Commits). Repository row buttons are in [How Repository Actions Work](How-Repository-Actions-Work), the Commit arrow and gear in [How Commit Options Work](How-Commit-Options-Work).
 
 ## Why we need it
 
-This is the daily loop of any git client, so it must be quick and predictable. Like VS Code's Source Control, it is grouped by repository, so one window manages many projects.
+This is the daily loop of any git client, so it must be quick and predictable. It is grouped by repository, so one window manages many projects.
 
 Two rules shape the code:
 
@@ -77,7 +77,8 @@ Arrow keys move across all expanded sections, Space or Enter stages or unstages 
 | `src/lib/views/changes/RepoActions.svelte` | The repository buttons, see [How Repository Actions Work](How-Repository-Actions-Work) |
 | `src/lib/views/changes/FileRow.svelte` | One file row |
 | `src/lib/views/changes/CleanRepoList.svelte` | Repositories with no changes |
-| `src/lib/views/changes/CommitBox.svelte` | Message, Amend, target picker, Commit and its arrow, Sync Changes |
+| `src/lib/views/changes/CommitBox.svelte` | Amend, target picker, Commit and its arrow, Sync Changes |
+| `src/lib/views/changes/CommitMessageField.svelte` | The message: history, templates, `commit.template`, subject note |
 | `src/lib/views/changes/sections.ts` | Pure grouping, rows, selection and labels |
 | `src/lib/views/changes/selection.svelte.ts`, `layout.svelte.ts` | Selected change; collapse state and commit target |
 | `src/lib/views/changes/mutations.ts` | Stage, unstage, discard |
@@ -92,7 +93,7 @@ Arrow keys move across all expanded sections, Space or Enter stages or unstages 
 
 **Selecting a file does not change the active repository.** Switching reloads branches and history, too heavy for every click. Set as active, opening a conflict and Resolve do switch it.
 
-**Repository actions on the row, not on hover.** Hover-only buttons were hard to find and to reach from the keyboard. VS Code's always visible row shrinks through container queries instead.
+**Repository actions on the row, not on hover.** Hover-only buttons were hard to find and to reach from the keyboard. An always visible row shrinks through container queries instead.
 
 **Commit messages go through stdin.** `-F -` keeps the text exact, with no quoting or length limits, and `GIT_EDITOR=true` in `cli.rs` means git never waits for an editor.
 

@@ -1,11 +1,11 @@
-<!-- Generated from docs/wiki in shibbirweb/git-manager. Do not edit it in the wiki: the next publish overwrites it. -->
+<!-- Generated from docs/wiki in shibbirweb/nibtree. Do not edit it in the wiki: the next publish overwrites it. -->
 
 The bugs we found in the status bar and the Help links, why they happened and how we fixed them. How the bar works is in [How the Status Bar Works](How-the-Status-Bar-Works); the user side is in [Status Bar and Help](Status-Bar-and-Help).
 
 **The bar ignored the file on screen.**
 - **The issue:** the status bar always showed the active repository, even while you read a file from another one.
 - **Why it happened:** it read `repoStore.repo` directly.
-- **The fix and why we chose it:** `contextRepo` follows the visible file tab or diff, like VS Code, and falls back to the active repository.
+- **The fix and why we chose it:** `contextRepo` follows the visible file tab or diff, and falls back to the active repository.
 
 **Clicking the changes count did nothing.**
 - **The issue:** clicking **N changes** in the status bar seemed to do nothing.

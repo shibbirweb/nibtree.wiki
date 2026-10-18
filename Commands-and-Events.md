@@ -1,4 +1,4 @@
-<!-- Generated from docs/wiki in shibbirweb/git-manager. Do not edit it in the wiki: the next publish overwrites it. -->
+<!-- Generated from docs/wiki in shibbirweb/nibtree. Do not edit it in the wiki: the next publish overwrites it. -->
 
 This is the reference for everything the UI can ask the backend, and everything the backend sends on its own. Every command is registered in `src-tauri/src/lib.rs` and has a typed wrapper in `src/lib/api.ts`. Return types are the DTOs in `src/lib/types.ts`. There are 167 commands today, so the tables are split over four pages:
 

@@ -1,10 +1,10 @@
-<!-- Generated from docs/wiki in shibbirweb/git-manager. Do not edit it in the wiki: the next publish overwrites it. -->
+<!-- Generated from docs/wiki in shibbirweb/nibtree. Do not edit it in the wiki: the next publish overwrites it. -->
 
 This chapter explains how file tabs out of sight give their editors back to save memory. The user side is in [Unload Hidden Tabs](Unload-Hidden-Tabs); the tabs themselves are in [How the editor works](How-the-Editor-Works).
 
 ## Why we need it
 
-`Workspace.svelte` keeps one `FileView` per file tab and only hides the inactive ones, so switching back is instant and keeps the cursor, scroll and unsaved edits. The price is a full CodeMirror editor, its DOM, blame and change marks for every tab: about 4 MB each, measured ([Measuring Setting Memory](Measuring-Setting-Memory)). People keep many tabs open and look at a few. Memory is a feature here (see [Architecture](Architecture)), so tabs nobody looks at should not hold it.
+`EditorGroupContent.svelte` keeps one `FileView` per file tab and only hides the inactive ones, so switching back is instant and keeps the cursor, scroll and unsaved edits. The price is a full CodeMirror editor, its DOM, blame and change marks for every tab: about 4 MB each, measured ([Measuring Setting Memory](Measuring-Setting-Memory)). People keep many tabs open and look at a few. Memory is a feature here (see [Architecture](Architecture)), so tabs nobody looks at should not hold it.
 
 ## How it works
 
@@ -43,7 +43,7 @@ The Markdown view mode survives because `viewMode.ts` remembers it per file for 
 | `src/lib/stores/repo.svelte.ts` | `sleepHiddenTabs`, `tabShownAt`, waking in `tabsChanged` |
 | `src/lib/App.svelte` | The 30 second interval, only while the setting is on |
 | `src/lib/stores/settingsData.ts` | `unloadHiddenTabs` (true) and `unloadHiddenTabsMinutes` (15) |
-| `src/lib/views/SettingsDialog.svelte` | The switch and the Unload after choices |
+| `src/lib/views/settings/EditorFeatureSettings.svelte` | The switch and the Unload after choices |
 
 ## Design decisions
 

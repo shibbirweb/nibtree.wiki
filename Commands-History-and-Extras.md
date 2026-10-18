@@ -1,4 +1,4 @@
-<!-- Generated from docs/wiki in shibbirweb/git-manager. Do not edit it in the wiki: the next publish overwrites it. -->
+<!-- Generated from docs/wiki in shibbirweb/nibtree. Do not edit it in the wiki: the next publish overwrites it. -->
 
 Commands for the log, blame, file history, reset, worktrees, submodules, Git LFS and the GitHub account. How to read the columns, the events and the channels are explained in [Commands and Events](Commands-and-Events).
 
@@ -65,7 +65,7 @@ The token goes in once and never comes back to the UI. See [How GitHub Works](Ho
 
 | Command | Wrapper | Returns | Kind | What it does |
 | --- | --- | --- | --- | --- |
-| `github_account` | `githubAccount()` | `GitHubAccount \| null` | file | the signed-in account from `~/.gitmanager/github.json`; no network, no keychain |
+| `github_account` | `githubAccount()` | `GitHubAccount \| null` | file | the signed-in account from `~/.nibtree/github.json`; no network, no keychain |
 | `github_cli_status` | `githubCliStatus()` | `GhCliStatus` | app | whether the `gh` CLI is installed and signed in |
 | `github_sign_in_with_token` | `githubSignInWithToken(token)` | `GitHubAccount` | net | verifies the token with `GET /user`, then keeps it only in the system keychain |
 | `github_sign_in_with_cli` | `githubSignInWithCli()` | `GitHubAccount` | net | uses `gh auth token` on demand; stores only the login |

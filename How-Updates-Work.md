@@ -1,6 +1,6 @@
-<!-- Generated from docs/wiki in shibbirweb/git-manager. Do not edit it in the wiki: the next publish overwrites it. -->
+<!-- Generated from docs/wiki in shibbirweb/nibtree. Do not edit it in the wiki: the next publish overwrites it. -->
 
-Git Manager checks GitHub for newer releases and tells you when one is out. It never downloads or installs anything by itself. After you update, it shows What's New from the changelog built into the app. For the user side, see [Updates](Updates).
+Nibtree checks GitHub for newer releases and tells you when one is out. It never downloads or installs anything by itself. After you update, it shows What's New from the changelog built into the app. For the user side, see [Updates](Updates).
 
 ## Why we need it
 
@@ -42,7 +42,7 @@ sequenceDiagram
     participant GH as api.github.com
     participant R as releases.ts
     participant SB as StatusBar
-    U->>GH: GET /repos/shibbirweb/git-manager/releases?per_page=30
+    U->>GH: GET /repos/shibbirweb/nibtree/releases?per_page=30
     Note over U,GH: 20 s timeout with AbortController
     GH-->>U: JSON list, or 403 or 404
     U->>R: parseReleases(json, platform)
@@ -52,7 +52,7 @@ sequenceDiagram
     U->>SB: available is newer[0] unless it or a newer version was skipped
 ```
 
-`check(manual)` uses the web view's `fetch`. The CSP in `tauri.conf.json` allows it with `connect-src ... https://api.github.com`. A 403 becomes "GitHub rate limit reached". An automatic check that fails stays quiet: it only sets `updates.error`, which Settings, Updates shows as "Last check failed". A manual check shows a toast or opens the dialog. Check Now and the menu item Git Manager > Check for Updates... (`app.checkForUpdates` in `menu/menuActions.ts`) both call `updates.check(true)`; Help > What's New sets `updates.whatsNewOpen`.
+`check(manual)` uses the web view's `fetch`. The CSP in `tauri.conf.json` allows it with `connect-src ... https://api.github.com`. A 403 becomes "GitHub rate limit reached". An automatic check that fails stays quiet: it only sets `updates.error`, which Settings, Updates shows as "Last check failed". A manual check shows a toast or opens the dialog. Check Now and the menu item Nibtree > Check for Updates... (`app.checkForUpdates` in `menu/menuActions.ts`) both call `updates.check(true)`; Help > What's New sets `updates.whatsNewOpen`.
 
 ### Channels
 
@@ -94,8 +94,8 @@ Version order comes from `compareVersions` in `version.ts`, which follows semver
 | `src/lib/update/version.ts` | `parseVersion`, `compareVersions`, `isNewer` |
 | `src/lib/update/changelog.ts` | `parseChangelog`, `entryFor`, `releasedEntries` |
 | `src/lib/update/markdown.ts` | Safe Markdown renderer |
-| `src/lib/update/UpdateDialog.svelte` | Update available dialog |
-| `src/lib/update/WhatsNewDialog.svelte` | What's New from the bundled changelog |
+| `src/lib/update/UpdateDialog.svelte` | Update available dialog (library `Dialog`, panel variant) |
+| `src/lib/update/WhatsNewDialog.svelte` | What's New from the bundled changelog (library `Dialog`) |
 | `src/lib/update/ReleaseNotes.svelte` | Renders notes, opens links in the browser |
 | `src-tauri/tauri.conf.json` | CSP that allows `https://api.github.com` |
 | `src-tauri/capabilities/default.json` | `opener:allow-open-url` and `opener:allow-default-urls` |

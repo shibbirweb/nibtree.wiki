@@ -1,4 +1,4 @@
-<!-- Generated from docs/wiki in shibbirweb/git-manager. Do not edit it in the wiki: the next publish overwrites it. -->
+<!-- Generated from docs/wiki in shibbirweb/nibtree. Do not edit it in the wiki: the next publish overwrites it. -->
 
 A worktree is an extra folder that has a different branch of the same repository checked out. Normally a repository has one folder with one branch. With `git worktree`, you can have `main` in one folder and `feature/login` in another at the same time, sharing one history, one set of branches and one `.git` store. Nothing is cloned twice.
 

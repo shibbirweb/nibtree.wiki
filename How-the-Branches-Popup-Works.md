@@ -1,22 +1,22 @@
-<!-- Generated from docs/wiki in shibbirweb/git-manager. Do not edit it in the wiki: the next publish overwrites it. -->
+<!-- Generated from docs/wiki in shibbirweb/nibtree. Do not edit it in the wiki: the next publish overwrites it. -->
 
-The Branches popup is JetBrains' branch list: a filter, New Branch, Checkout Tag or Revision, then local and remote branches, each with a submenu of actions. It opens from a repository's branch button in Changes and from **Git > Branches...**. Two of its actions open editor tabs: Compare with the current branch, and Show Diff with Working Tree. The user side is in [Branches Popup](Branches-Popup).
+The Branches popup is a branch list: a filter, New Branch, Checkout Tag or Revision, then local and remote branches, each with a submenu of actions. It opens from a repository's branch button in Changes and from **Git > Branches...**. Two of its actions open editor tabs: Compare with the current branch, and Show Diff with Working Tree. The user side is in [Branches Popup](Branches-Popup).
 
 ## Why we need it
 
-The Branches sidebar shows only the active repository and acts through right-click menus. People coming from JetBrains expect one keyboard-friendly list per repository, with actions the sidebar never had: update a branch you are not on, push it, change what it tracks, compare it with yours. Opening it from each repository row also means no switch of the active repository, which would reload branches and history.
+The Branches sidebar shows only the active repository and acts through right-click menus. People expect one keyboard-friendly list per repository, with actions the sidebar never had: update a branch you are not on, push it, change what it tracks, compare it with yours. Opening it from each repository row also means no switch of the active repository, which would reload branches and history.
 
 ## How it works
 
 ### Opening and listing
 
-`openBranchPicker(repoRoot)` in `views/changes/repoActions.ts` calls `gitDialogs.open({ kind: "branches", repoRoot })`. `GitDialogHost.svelte` renders `BranchesPopup.svelte` inside `GitDialogFrame`, the frame every Git dialog uses (title, Esc, footer). The popup loads refs with `loadDetails`, which reuses `repoStore.refs` for the active repository and calls `getRefs` for any other. For the active repository an effect keeps the list fresh after an action.
+`openBranchPicker(repoRoot)` in `views/changes/repoActions.ts` calls `gitDialogs.open({ kind: "branches", repoRoot })`. `GitDialogHost.svelte` renders `BranchesPopup.svelte`, which sits in the UI library's `Dialog`, the frame every Git dialog uses (title, Esc, footer). The list is the library's `List` driven by the filter field (`fieldKeys="drive"`): the field keeps the focus while Up and Down move the highlight, Enter opens the highlighted branch, and `branchListItems` adds the Local and Remote headings, which the list skips. The popup loads refs with `loadDetails`, which reuses `repoStore.refs` for the active repository and calls `getRefs` for any other. For the active repository an effect keeps the list fresh after an action.
 
 `filterBranches(refs, query)` in `branchPopup.ts` keeps branches whose name contains every word of the query and puts the current branch first. `trackingHint` gives the row hint, such as "origin/main, 1 ahead".
 
 ### The submenu
 
-`localBranchActions(branch, context)` and `remoteBranchActions(remoteBranch, context)` are pure: they return the rows (labels with the branch names filled in, `disabled`, `danger`, `hint`) from a `BranchPopupContext` of the current branch, busy, operation in progress and whether remotes exist. `branchMenuItems` in `branchPopupActions.ts` maps each `BranchAction` to code and closes the popup first, as JetBrains does. The submenu itself is a `contextMenu` anchored at the row's right edge, so it gets the menu's keyboard handling for free.
+`localBranchActions(branch, context)` and `remoteBranchActions(remoteBranch, context)` are pure: they return the rows (labels with the branch names filled in, `disabled`, `danger`, `hint`) from a `BranchPopupContext` of the current branch, busy, operation in progress and whether remotes exist. `branchMenuItems` in `branchPopupActions.ts` maps each `BranchAction` to code and closes the popup first. The submenu itself is a `contextMenu` anchored at the row's right edge, so it gets the menu's keyboard handling for free.
 
 ```mermaid
 flowchart TD

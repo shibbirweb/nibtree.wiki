@@ -1,15 +1,15 @@
-<!-- Generated from docs/wiki in shibbirweb/git-manager. Do not edit it in the wiki: the next publish overwrites it. -->
+<!-- Generated from docs/wiki in shibbirweb/nibtree. Do not edit it in the wiki: the next publish overwrites it. -->
 
-Git Manager has a real menu bar, like every other desktop app. Every command lives in it, with its keyboard shortcut next to it.
+Nibtree has a real menu bar, like every other desktop app. Every command lives in it, with its keyboard shortcut next to it.
 
-On macOS the menus are at the top of the screen: **Git Manager**, **File**, **Edit**, **View**, **Code**, **Git**, **Window** and **Help**. On Windows (and the planned Linux build) the menu bar is in the window and has no Git Manager menu: **Settings...** and **Exit** sit at the end of File, and **Check for Updates...** and **About Git Manager** at the end of Help.
+On macOS the menus are at the top of the screen: **Nibtree**, **File**, **Edit**, **View**, **Code**, **Git**, **Window** and **Help**. On Windows (and the planned Linux build) the menu bar is in the window and has no Nibtree menu: **Settings...** and **Exit** sit at the end of File, and **Check for Updates...** and **About Nibtree** at the end of Help.
 
-## Git Manager
+## Nibtree
 
-- **About Git Manager** opens Settings on the About page.
+- **About Nibtree** opens Settings on the About page.
 - **Check for Updates...** looks for a new version now. See [Updates](Updates).
 - **Settings...** (Cmd+,) opens [Settings](Settings).
-- Then the usual Mac items: Services, Hide Git Manager (Cmd+H), Hide Others, Show All and Quit Git Manager (Cmd+Q).
+- Then the usual Mac items: Services, Hide Nibtree (Cmd+H), Hide Others, Show All and Quit Nibtree (Cmd+Q).
 
 ## File
 
@@ -31,12 +31,12 @@ On macOS the menus are at the top of the screen: **Git Manager**, **File**, **Ed
 
 A tick shows what is on screen now.
 
-- **Changes**, **Branches and Stashes** (Shift+Cmd+E), **Scripts**, **Log** (Shift+Cmd+L), **Files Panel** (Cmd+B), **Sidebar** (Option+Cmd+B) and **Terminal** (Ctrl+\`).
+- **Changes**, **Branches and Stashes** (Shift+Cmd+E), **Scripts**, **Log** (Shift+Cmd+L), **Files Panel** (Cmd+B), **AI Agents** (the [AI panel](AI-Agents); **New AI Agent...** starts one), **Sidebar** (Option+Cmd+B) and **Terminal** (Ctrl+\`).
 - **Git Console** shows only while it is turned on in Settings, Git. See [Git Console](Git-Console).
 - **Left Activity Bar** and **Right Activity Bar** show or hide the icon strips at the window edges.
 - **File Icons** picks **No Icons**, **Minimal** or **Material Icons** for the file lists. See [File Icons](File-Icons).
 - **Word Wrap** (Option+Z) wraps long lines in the file editor. See [Editing Code](Code-Appearance#word-wrap).
-- **Markdown** picks **Editor Only**, **Editor and Preview** or **Preview Only** for a Markdown file. See [Markdown Editor](Markdown-Editor).
+- **Markdown** picks **Editor Only**, **Editor and Preview** or **Rich Editor** for a Markdown file. See [Markdown Editor](Markdown-Editor).
 - **Appearance** picks **Light**, **Dark** or **System**.
 - **Zoom In** (Cmd+=), **Zoom Out** (Cmd+-) and **Reset Zoom** (Cmd+0) change the size of the code text.
 - **Enter Full Screen** (macOS only).
@@ -49,7 +49,7 @@ These items act on the editor that has the keyboard: comments, duplicate, delete
 
 ## Git
 
-The Git menu has everything git: commit, push, pull, merge, rebase, patches, the current file's history and more, in the style of JetBrains IDEs. It has its own page: [Git Menu](Git-Menu).
+The Git menu has everything git: commit, push, pull, merge, rebase, patches, the current file's history and more. It has its own page: [Git Menu](Git-Menu).
 
 ## Window
 
@@ -57,7 +57,7 @@ The Git menu has everything git: commit, push, pull, merge, rebase, patches, the
 
 ## Help
 
-- **Git Manager Help** opens this wiki.
+- **Nibtree Help** opens this wiki.
 - **Keyboard Shortcuts** opens a window with every shortcut, grouped by menu. Type in its filter to find a key or an action. **Open Online Version** opens [Keyboard Shortcuts](Keyboard-Shortcuts) in the browser.
 - **What's New** and **Release Notes** show what changed.
 - **Available MCP Tools...** lists what AI tools may do in the app. See [MCP and CLI](MCP-and-CLI).
@@ -75,7 +75,7 @@ The menus follow what you are doing:
 - Some names change. **Close Folder** becomes **Close Workspace**, **Push...** becomes **Push (2 ahead)...** and **Pull...** becomes **Pull (1 behind)...**. Ahead means commits you have that the remote does not; behind means the other way round.
 - Some items appear only when they apply, like **Continue Merge** and **Abort Merge** during a merge.
 
-While a dialog in the app asks you something, most menu items do nothing. Typing items such as Undo, Cut, Copy, Paste and Select All still work in the dialog's fields, and so do the Help links (Git Manager Help, Release Notes, Report a Bug..., Request a Feature... and Star on GitHub).
+While a dialog in the app asks you something, most menu items do nothing. Typing items such as Undo, Cut, Copy, Paste and Select All still work in the dialog's fields, and so do the Help links (Nibtree Help, Release Notes, Report a Bug..., Request a Feature... and Star on GitHub).
 
 ## When a key means two things
 
@@ -87,7 +87,7 @@ The Git menu keys (Cmd+K, Cmd+T, Cmd+9 and Option+Cmd+A) are Mac only, because C
 
 ## The mergetool window
 
-When git starts Git Manager as its merge tool (see [Git Mergetool](Git-Mergetool)), the window has a smaller menu bar. On macOS it is the Git Manager menu with **Settings...**, **Edit**, **Window** and **Help**; on Windows and Linux a **File** menu with **Settings...** and **Exit** takes the place of the Git Manager menu. There, Window has **Close Window** (Cmd+W), which asks before it drops an unsaved merge result.
+When git starts Nibtree as its merge tool (see [Git Mergetool](Git-Mergetool)), the window has a smaller menu bar. On macOS it is the Nibtree menu with **Settings...**, **Edit**, **Window** and **Help**; on Windows and Linux a **File** menu with **Settings...** and **Exit** takes the place of the Nibtree menu. There, Window has **Close Window** (Cmd+W), which asks before it drops an unsaved merge result.
 
 ## Related
 

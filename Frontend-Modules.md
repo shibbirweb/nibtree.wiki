@@ -1,4 +1,4 @@
-<!-- Generated from docs/wiki in shibbirweb/git-manager. Do not edit it in the wiki: the next publish overwrites it. -->
+<!-- Generated from docs/wiki in shibbirweb/nibtree. Do not edit it in the wiki: the next publish overwrites it. -->
 
 [Frontend](Frontend) explains the shell, the stores and the rules every component follows. This page is the map of the feature folders in `src/lib/`: what each one holds, which store owns its state, and what loads only on first use. Each feature has a developer chapter with the details.
 
@@ -19,8 +19,8 @@ flowchart LR
   Xterm -->|"setting on, first use"| Addons["@xterm/addon-search, -webgl, -unicode11<br/>(terminal/addons.ts)"]
   App -->|"first Markdown preview"| Md["markdown/engine.ts<br/>markdown-it, DOMPurify"]
   Md -->|"a mermaid block"| Mermaid["hidden frame: mermaid-frame page<br/>removed after the last diagram document closes"]
-  App -->|"Preview only mode"| Rich["markdown/richEditor.ts<br/>Milkdown"]
-  App -->|"non-default theme"| Catalog["themes/catalog.ts"]
+  App -->|"Rich Editor view"| Rich["markdown/richEditor.ts<br/>TipTap"]
+  App -->|"non-default theme"| Catalog["ui themes/catalog.ts"]
   App -->|"Scripts panel opens"| Scripts["scripts/ScriptsPanel.svelte"]
   App -->|"Git Console tab, setting on"| Console["console/GitConsoleView.svelte"]
   App -->|"Help windows"| Help["help/ShortcutsDialog.svelte<br/>mcp/McpToolsDialog.svelte"]
@@ -42,7 +42,7 @@ flowchart LR
 | `search/` | the Search Everywhere popup with its tabs, double Shift detection, file, symbol and text result models, and Replace in Files (`replaceModel.ts`) | [How Search Everywhere Works](How-Search-Everywhere-Works), [How Find and Replace Works](How-Find-and-Replace-Works) |
 | `editor/` | CodeMirror setup plus the find bar, Edit and Code menu commands, Render whitespace, the current-line highlight and selection info | [How the Editor Works](How-the-Editor-Works) |
 | `markdown/` | rendering, sanitizing, scroll sync, mermaid, the rich editor (Milkdown) and its block-by-block write back (`richSync.ts`), drawing only near the screen (`nearScreen.ts`) | [How the Markdown Editor Works](How-the-Markdown-Editor-Works) |
-| `themes/` | the theme list (`themeIndex.ts`), lazy palettes (`catalog.ts`), color math with contrast checks, applying and watching themes | [How Color Themes Work](How-Color-Themes-Work) |
+| `themes/` | applying and watching themes; the theme list, palettes and color math are in the UI library (`ui/web/src/lib/themes/`) | [How Color Themes Work](How-Color-Themes-Work) |
 | `console/` | the Git Console list model and its virtualized view | [How the Git Console Works](How-the-Git-Console-Works) |
 | `shelf/` | the Shelf panel, Shelve dialog, shelved diff tab and actions | [How the Shelf Works](How-the-Shelf-Works) |
 | `ignore/` | Add to .gitignore: escaped patterns for a file or folder and the submenu | [How Changes and Commits Work](How-Changes-and-Commits-Work) |
@@ -58,7 +58,7 @@ flowchart LR
 - `views/gitActions.ts`: Fetch, Pull, Push, Stash, Sync, Tags and Show Log for a repository root, shared by the Git menu and the Changes view.
 - `views/workspaceActions.ts`: what each window shortcut does, shared by the key handler and the View and Edit menus.
 - `stores/pseudoTabs.ts`: the one check for tab paths that are not files (commit, Git, branch and terminal tabs), used by folder lookups, the Files panel and Back and Forward.
-- `ui/pickList.ts` and `ui/menuNav.ts`: the filterable pick dialog and keyboard navigation for context menus and submenus.
+- `ui/DialogHost.svelte` draws `dialogs` with the UI library's `Dialog`, `PickList` and `ChoiceList`; `ui/ContextMenuHost.svelte` draws `contextMenu` with the library's `Menu` (submenus, arrows, Home, End and a typed letter).
 - `diff/split.ts`: the resizable split of side-by-side diffs.
 - `diff/binaryPreview.ts`: when a diff shows an image or PDF side by side, with one zoom for both.
 

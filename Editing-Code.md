@@ -1,4 +1,4 @@
-<!-- Generated from docs/wiki in shibbirweb/git-manager. Do not edit it in the wiki: the next publish overwrites it. -->
+<!-- Generated from docs/wiki in shibbirweb/nibtree. Do not edit it in the wiki: the next publish overwrites it. -->
 
 The editor has the everyday tools of an IDE editor: syntax colors, code completion, multiple cursors, line commands in a **Code** menu, and folding. How text looks (line spacing, whitespace, the cursor, word wrap, indentation and zoom) is on [Code Appearance](Code-Appearance). Tabs, saving and change markers are on [Editor and Tabs](Editor-and-Tabs).
 
@@ -58,7 +58,7 @@ Hold **Option** and drag to select a rectangle: one cursor per line, at the same
 
 ### Right margin line
 
-A thin line at a column, like VS Code's rulers. It is off by default; turn it on and pick the column (JetBrains uses 120).
+A thin line at a column. It is off by default; turn it on and pick the column (120 is common).
 
 Diffs and the merge tool get indent guides, word highlights, column selection and the margin line. Folding and scrolling past the end stay in the file editor, so the panes keep lining up.
 
@@ -84,7 +84,7 @@ The **Code** menu in the menu bar acts on the editor that has the focus. Its key
 
 Items that change the text are greyed out in a read-only pane (such as a diff) or while no editor has the focus.
 
-Duplicate takes Shift+Cmd+D because Cmd+D adds the next occurrence, as in VS Code. Option+Shift+Up and Down copy the line up or down.
+Duplicate takes Shift+Cmd+D because Cmd+D adds the next occurrence. Option+Shift+Up and Down copy the line up or down.
 
 ### Go to Line
 

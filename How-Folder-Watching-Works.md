@@ -1,10 +1,10 @@
-<!-- Generated from docs/wiki in shibbirweb/git-manager. Do not edit it in the wiki: the next publish overwrites it. -->
+<!-- Generated from docs/wiki in shibbirweb/nibtree. Do not edit it in the wiki: the next publish overwrites it. -->
 
-Git Manager notices changes on its own: an edit in another editor, a commit in the terminal, a new repository after `git clone`. One file watcher per workspace folder sorts every file event into "this repository changed" or "the folder changed". The rest of the workspace is in [How workspaces work](How-Workspaces-Work).
+Nibtree notices changes on its own: an edit in another editor, a commit in the terminal, a new repository after `git clone`. One file watcher per workspace folder sorts every file event into "this repository changed" or "the folder changed". The rest of the workspace is in [How workspaces work](How-Workspaces-Work).
 
 ## Why we need it
 
-- **No refresh button hunting.** Changes, the Files panel, the Log and the branch names should follow what happens on disk, like VS Code.
+- **No refresh button hunting.** Changes, the Files panel, the Log and the branch names should follow what happens on disk.
 - **No polling.** Asking git for every status every few seconds costs CPU and memory in big workspaces. The operating system's file events are free until something changes.
 - **Only the right repository refreshes.** In a folder with fifty repositories, an edit in one must not reread the other forty-nine.
 
@@ -56,7 +56,7 @@ The watcher type is `Debouncer<RecommendedWatcher, NoCache>` (`state.rs`). The d
 | `src-tauri/src/state.rs` | `RepoWatcher` (with `NoCache`) and the `watchers` map |
 | `src-tauri/src/commands/workspace.rs` | `watch_workspace`, `unwatch_workspace`, `stop_watcher` |
 | `src/lib/stores/repo.svelte.ts` | `watchAll`, `refreshRepo`, `scheduleRescan`, `rescan`, `openFilePaths`, `openFileVersions` |
-| `src/lib/views/Workspace.svelte` | sends `openFilePaths` to `watch_open_files` when it changes |
+| `src/lib/views/workspaceLife.svelte.ts` | sends `openFilePaths` to `watch_open_files` when it changes |
 | `src/lib/editor/reloadChange.ts` | the smallest edit from the text on screen to the text on disk |
 
 ## Design decisions

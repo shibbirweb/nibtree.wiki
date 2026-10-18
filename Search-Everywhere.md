@@ -1,6 +1,6 @@
-<!-- Generated from docs/wiki in shibbirweb/git-manager. Do not edit it in the wiki: the next publish overwrites it. -->
+<!-- Generated from docs/wiki in shibbirweb/nibtree. Do not edit it in the wiki: the next publish overwrites it. -->
 
-Search Everywhere is one popup that finds files, classes, functions and text in every folder of your workspace. It works like the popup of the same name in JetBrains IDEs: press Shift twice and start typing.
+Search Everywhere is one popup that finds files, classes, functions and text in every folder of your workspace. Press Shift twice and start typing.
 
 ![Search Everywhere on the All tab](images/search-everywhere-all.png)
 

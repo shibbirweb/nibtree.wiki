@@ -1,4 +1,4 @@
-<!-- Generated from docs/wiki in shibbirweb/git-manager. Do not edit it in the wiki: the next publish overwrites it. -->
+<!-- Generated from docs/wiki in shibbirweb/nibtree. Do not edit it in the wiki: the next publish overwrites it. -->
 
 The image and PDF previews, in a file tab and in a diff, load their files from a URL scheme of our own: `gmpreview`. This page covers the scheme: its URLs, what it may serve, range requests and memory. The viewers that use it are in [How the Image and PDF Preview Works](How-the-Image-and-PDF-Preview-Works).
 

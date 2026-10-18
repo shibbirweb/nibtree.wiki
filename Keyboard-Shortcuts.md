@@ -1,6 +1,6 @@
-<!-- Generated from docs/wiki in shibbirweb/git-manager. Do not edit it in the wiki: the next publish overwrites it. -->
+<!-- Generated from docs/wiki in shibbirweb/nibtree. Do not edit it in the wiki: the next publish overwrites it. -->
 
-Every shortcut in Git Manager, grouped by where it works. Keys are written as on a Mac keyboard: Cmd (Command), Shift, Option and Ctrl (Control). This page has the window, menu, search, terminal and mouse shortcuts. The keys of the text editor, the find bar, the merge tool and the lists are on [Editor and List Shortcuts](Keyboard-Shortcuts-Editor).
+Every shortcut in Nibtree, grouped by where it works. Keys are written as on a Mac keyboard: Cmd (Command), Shift, Option and Ctrl (Control). This page has the window, menu, search, terminal and mouse shortcuts. The keys of the text editor, the find bar, the merge tool and the lists are on [Editor and List Shortcuts](Keyboard-Shortcuts-Editor).
 
 ## The shortcuts window
 
@@ -28,8 +28,8 @@ Window shortcuts do nothing while a dialog or the merge tool is open: the key is
 
 | Keys | Menu item |
 | --- | --- |
-| Cmd+, | Git Manager > Settings... |
-| Cmd+H, Option+Cmd+H, Cmd+Q | Hide Git Manager, Hide Others, Quit Git Manager |
+| Cmd+, | Nibtree > Settings... |
+| Cmd+H, Option+Cmd+H, Cmd+Q | Hide Nibtree, Hide Others, Quit Nibtree |
 | Cmd+N | File > New File |
 | Cmd+S | File > Save |
 | Option+Cmd+S | File > Save All |
@@ -79,7 +79,7 @@ The Code menu's keys (comments, duplicate, move and delete lines, folding, Go to
 | Ctrl+Shift+- | Go Forward |
 | Esc | Close the open dialog, menu or popup |
 
-Ctrl+- really is Control, not Command, as in VS Code on the Mac. See [Search Everywhere](Search-Everywhere), [Recent Files](Recent-Files), [Navigation Bar](Navigation-Bar) and [Navigation](Navigation).
+Ctrl+- really is Control, not Command, on the Mac. See [Search Everywhere](Search-Everywhere), [Recent Files](Recent-Files), [Navigation Bar](Navigation-Bar) and [Navigation](Navigation).
 
 ## Terminal and bottom panel
 
@@ -121,7 +121,7 @@ Click in the Files panel first. See [File Operations](File-Operations).
 | Option-drag in an editor | Select a rectangle of text (column selection) |
 | Click a blame note or gutter block | Open that commit in the Log |
 | Option-click a blame note or gutter block | Copy the commit hash |
-| Cmd-click a link in Markdown Preview Only | Open it |
+| Cmd-click a link in the Markdown Rich Editor | Open it |
 | Double-click a file in Changes | Stage or unstage it (a conflicted file opens in the merge tool) |
 | Double-click a commit in the Log | Open it in a tab |
 | Double-click a changed file of a commit | Open the commit in a tab on that file |
